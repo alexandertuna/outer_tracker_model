@@ -15,9 +15,11 @@ off-the-shelf aluminum extrusion.
 - **Coverage:** z > 0 only (the interaction point out to the last endcap disk),
   and half of phi.
 - **Coordinates follow CMS:** z along the beam, horizontal and parallel to the
-  floor; y up; x horizontal, toward the viewer.
-- **Cut plane:** x = 0, facing the hallway. The x < 0 half is built, and the
-  detector's internals are the most visible part.
+  floor; y up; x horizontal, perpendicular to the cut face.
+- **Cut plane:** x = 0, facing the hallway. The x > 0 half is built and the
+  viewer stands on the x < 0 side, so the detector reads left to right: barrel
+  on the left, endcap on the right. The detector's internals are the most
+  visible part. (`SIDE = -1` in the script mirrors this.)
 - **Approximate size:** 1.44 m along z, 1.49 m tall including a ~30 cm plinth,
   and 0.76 m deep including the feet.
 - **Not in the first version:** an LED/track-display system.

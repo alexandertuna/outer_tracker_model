@@ -4,9 +4,10 @@ Half-scale model of the CMS Phase-2 Outer Tracker: z > 0 only, half phi.
 Coordinates follow CMS:
   z  along the beam (horizontal)
   y  up
-  x  horizontal, toward the viewer
-The cut plane is x = 0. The kept half of the detector is x < 0, and the
-viewer stands at x > 0 looking at the cross-section.
+  x  horizontal, perpendicular to the cut face
+The cut plane is x = 0. With SIDE = +1 the x > 0 half is built and the viewer
+stands at x < 0, so the barrel is on the viewer's left and the endcap on the
+right. SIDE = -1 mirrors the model.
 
 Detector geometry below is given in FULL-SCALE mm and multiplied by SCALE.
 Hardware sizes (tiles, plates, extrusion) are given in MODEL mm.
@@ -22,6 +23,7 @@ import math
 from build123d import Box, Cylinder, Pos, Rot, Compound, Color, export_step, export_stl
 
 SCALE = 0.5
+SIDE = +1                # +1: build x > 0 (endcap on viewer's right); -1: mirror
 INCLUDE_MODULES = True   # set False for a fast, structure-only build
 
 
@@ -86,16 +88,17 @@ COL_PIPE = Color(0.85, 0.85, 0.90, 0.5)
 # Helpers
 # --------------------------------------------------------------------------
 def half_annulus(rin, rout, length, zc):
-    """Half annulus (the x < 0 half), axis along z, centred at z = zc."""
+    """Half annulus (the built half, x*SIDE > 0), axis along z, centred at z = zc."""
     ring = Cylinder(rout, length) - Cylinder(rin, length)
-    keep = Pos(-(rout + 1) / 2, 0, 0) * Box(rout + 1, 2 * rout + 2, length + 2)
+    keep = Pos(SIDE * (rout + 1) / 2, 0, 0) * Box(rout + 1, 2 * rout + 2, length + 2)
     return Pos(0, 0, zc) * (ring & keep)
 
 
 def half_phi_angles(n_full):
-    """Centre angles (deg) of n_full/2 objects spread over the x < 0 half."""
+    """Centre angles (deg) of n_full/2 objects spread over the built half."""
     n = max(1, round(n_full / 2))
-    return [90.0 + (i + 0.5) * 180.0 / n for i in range(n)]
+    start = -90.0 if SIDE > 0 else 90.0
+    return [start + (i + 0.5) * 180.0 / n for i in range(n)]
 
 
 def barrel_tile(r, phi, z, w_phi, l_z, tilt=0.0):
@@ -232,7 +235,7 @@ Z_POST = [
     S(TEDD_Z[-1] + TEDD_DD_GAP / 2) + DEE_T + 2 * PROFILE,  # z_max post (2040)
 ]
 POST_DZ = [2 * PROFILE, PROFILE, 2 * PROFILE]
-X_FRAME = PROFILE / 2                        # extrusion sits just in front of x = 0
+X_FRAME = -SIDE * PROFILE / 2                # extrusion sits just in front of x = 0
 
 frame = []
 post_top = R_FRAME + PROFILE
@@ -240,18 +243,18 @@ for zc, dz in zip(Z_POST, POST_DZ):
     h = post_top - Y_FLOOR
     frame.append(Pos(X_FRAME, Y_FLOOR + h / 2, zc) * Box(PROFILE, h, dz))
     # floor rail reaching back (anti-tip), plus a diagonal brace
-    x_back, x_front = -FEET_BACK, X_FRAME + FEET_FRONT
+    x_back, x_front = SIDE * FEET_BACK, X_FRAME - SIDE * FEET_FRONT
     frame.append(Pos((x_back + x_front) / 2, Y_FLOOR + PROFILE, zc)
-                 * Box(x_front - x_back, 2 * PROFILE, dz))
-    frame.append(strut_xy((X_FRAME - PROFILE, -R_FRAME * 0.3),
-                          (x_back + PROFILE, Y_FLOOR + 2 * PROFILE), zc))
+                 * Box(abs(x_back - x_front), 2 * PROFILE, dz))
+    frame.append(strut_xy((X_FRAME + SIDE * PROFILE, -R_FRAME * 0.3),
+                          (x_back - SIDE * PROFILE, Y_FLOOR + 2 * PROFILE), zc))
 
 z_lo, z_hi = Z_POST[0] - POST_DZ[0] / 2, Z_POST[-1] + POST_DZ[-1] / 2
 for y in (R_FRAME, -R_FRAME):                # top and bottom beams (2040 on edge)
     frame.append(Pos(X_FRAME, y + math.copysign(PROFILE / 2, y), (z_lo + z_hi) / 2)
                  * Box(PROFILE, 2 * PROFILE, z_hi - z_lo))
 # rear floor rail along z ties the feet into a sled
-frame.append(Pos(-FEET_BACK + PROFILE / 2, Y_FLOOR + PROFILE, (z_lo + z_hi) / 2)
+frame.append(Pos(SIDE * (FEET_BACK - PROFILE / 2), Y_FLOOR + PROFILE, (z_lo + z_hi) / 2)
              * Box(PROFILE, 2 * PROFILE, z_hi - z_lo))
 parts.append(group(frame, "Frame", COL_FRAME))
 

@@ -10,8 +10,9 @@ physicist and CMS member, so detector terminology (TBPS, TB2S, TEDD, PS/2S
 modules, stubs, tkLayout) needs no explaining.
 
 ## Conventions
-- **Coordinates are CMS:** z along the beam (horizontal), y up, x toward the
-  viewer. The cut plane is x = 0, and the built half is x < 0.
+- **Coordinates are CMS:** z along the beam (horizontal), y up. The cut plane
+  is x = 0; the built half is x > 0 and the viewer stands at x < 0, so the
+  barrel is on the viewer's left and the endcap on the right (`SIDE = +1`).
 - **Units:** detector geometry in full-scale mm, converted with `S()` (SCALE =
   0.5). Hardware sizes (tile thickness, plates, extrusion) in model mm.
 - Mark guessed numbers with `PLACEHOLDER` comments. Prefer real values from

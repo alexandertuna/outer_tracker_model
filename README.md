@@ -146,8 +146,8 @@ It takes about 15 s and writes:
   Onshape). About 66 MB.
 - `outer_tracker_model.stl`: a mesh for quick viewing (e.g. https://3dviewer.net).
 
-**Optional interactive viewer:** `pip install ocp_vscode`, then either open the
-OCP CAD Viewer in VS Code, or run `python -m ocp_vscode` in another terminal
+**Optional interactive viewer:** `pip install ocp_viewer`, then either open the
+OCP CAD Viewer in VS Code, or run `python -m ocp_viewer` in another terminal
 before running the script. If no viewer is running, the script skips that step.
 
 Set `INCLUDE_MODULES = False` for a fast, structure-only build.

@@ -1,0 +1,253 @@
+5,813 views  Jan 8, 2024
+The UCSD Makerspace tutorial on how to use our Epilog laser cutters! We require everyone to watch this before making there first cuts as it covers all of the basics. The C02 laser cutters are great for cutting acrylic and woods.  
+
+If you have any questions please talk to a staff member and we will be able to help you out!
+
+Transcript
+Chapter 1: Introduction to laser cutting
+0:00
+0 seconds
+hello and welcome to the UCSD Makerspace laser cutting tutorial laser cutters are one of our favorite digital fabrication machines thanks to their ease of use
+0:08
+8 seconds
+speed and versatility they take a large range of file types and can make precise cuts and in rvents and a wide range of materials and as a result they are
+0:16
+16 seconds
+powerful tool from everything from making complex mechanical assemblies to ingrate artwork our CO2 laser cutters are one of the most common types where
+0:22
+22 seconds
+the head is on XY CNC Gantry that moves around to cut or engrave your part the bed of the laser cutter moves up and down to put the top surface material at
+0:31
+31 seconds
+the focus point of the laser this is a simple and robust system that allows the laser cutter to cut and engrave material quickly and efficiently our machines can
+0:39
+39 seconds
+work in two modes engraving mode and Vector mode in engraving mode the laser moves methodically back and forth one line at a time turning the laser on and
+0:47
+47 seconds
+off as needed to etch the desired shape in the same way inkjet printer might deposit ink and we typically use this mode to create shallow Engravings on the surface of the park in Vector mode the
+0:56
+56 seconds
+laser precisely follows the path you have drawn most commonly to cut a shape out from a larger piece of material in both cases we can vary the power and
+1:03
+1 minute, 3 seconds
+speed of the laser to indirectly adjust the depth of the cup the most common materials to cut and engrave on the laser cutters are wood and acrylic also known as
+Chapter 2: Materials and safety
+1:11
+1 minute, 11 seconds
+plexiglass many types of paper Rubber and fabrics can be cut along with engineering Plastics like cpon and delin there are also some materials that can
+1:19
+1 minute, 19 seconds
+be engraved but not cut such as glass and stone a full list can be found at epilog's website or you can ask a staff member if you have questions on material
+1:27
+1 minute, 27 seconds
+choices unfortunately there are several materials are forbidden and should never be used in any of our laser cutters mainly Plastics like vinyl polycarbon
+1:36
+1 minute, 36 seconds
+also known as lexon and poly cying you stock a wide variety of known safe materials that you're encouraged to take advantage of if you bring in any outside
+1:43
+1 minute, 43 seconds
+material please double check the material specs and have one of our staff members sign off on it before cutting to make sure everyone stays safe many of the dangerous materials can be easily
+1:52
+1 minute, 52 seconds
+mistaken for safe ones last but not least remember that no byproducts laser cutting are good for you please allow the fum tractor a few seconds to finish
+1:59
+1 minute, 59 seconds
+removing the f before you open the door and consider wiping off the residue of your plastic parts we have three epilog
+Chapter 3: Available machines
+2:06
+2 minutes, 6 seconds
+Fusion Pro laser cutters available for people to use that can cut up to 2x 3 ft and one epilog Fusion laser cutter and cut up to 3x 4 ft sheets our three
+2:15
+2 minutes, 15 seconds
+smaller machines also have fiber lasers which are more specialized in their uses the fiber laser is a different frequency than the CO2 laser which allows it to
+2:23
+2 minutes, 23 seconds
+engrave metal and cut very very thin sheet Metals such as copper tape and aluminum foil the laser seem to be configure for fiber cutting so ask the
+2:31
+2 minutes, 31 seconds
+staff member to help you if you would like to know more or use them if you need to cut or engrave thicker Metal Sheets please watch our fab life tutorial as that machine is designed for
+2:39
+2 minutes, 39 seconds
+cutting thick materials so to start your first laser cutting project you're going to need a vector file such as a dxf SVG
+Chapter 4: File preparation
+2:46
+2 minutes, 46 seconds
+or PDF and that can be generated from a large range of CAD or 2D Vector software one app that's particularly helpful in
+2:53
+2 minutes, 53 seconds
+creating and manipulating Vector designs as inkscape we have a general video tutorial linked above if you're unfamiliar with it we also have
+3:00
+3 minutes
+illustrator autoc can and several other similar applications installed on our laser cutting computers however sticking with the same program use the design the
+3:08
+3 minutes, 8 seconds
+file in is usually best once you have your design file you're going to need to prepare it to be correctly interpreted by the laser cutter and its software the
+3:15
+3 minutes, 15 seconds
+laser cutter software differ operations by color so most jobs will have two colors one for cuts and one for Engraving for Engraving operations we
+3:24
+3 minutes, 24 seconds
+need to ensure that the areas we want to engrave are colored in that usually means that we fill in our shapes to engrave although you can also use
+3:31
+3 minutes, 31 seconds
+relatively thick lines for vector or cutting mode we just want the outline enable no fill this can be adjusted by going to the field Strokes have escape
+3:40
+3 minutes, 40 seconds
+and most other Vector software have something similar once the file is ready you can move on to setting up the machine hello future Mark here so we've added control access systems to all our
+Chapter 5: User check-out and login
+3:49
+3 minutes, 49 seconds
+laser cutters so this means that for your very first laser cut you're going to have to ask a staff M to come check you out they'll make sure you know what you're doing watch you do your first cut
+3:58
+3 minutes, 58 seconds
+and then they'll add you into the system so that you can check yourself in on future visits once you've been checked out by a staff member in future visits you'll be able to come and use your own
+4:06
+4 minutes, 6 seconds
+student or staff ID to log yourself into the machine simply take your ID and tap to the top of the box and it will check you in allowing you to use the laser
+4:14
+4 minutes, 14 seconds
+cutter these devices also act as a demad man switch that means every 3 to 5 minutes the device will start flashing red and beeping which means you're going
+4:22
+4 minutes, 22 seconds
+to have to click the I am here button this ensures that you are here by the machine at all times while it is in use now when you are done you're simply going to hit the stop button that'll
+4:30
+4 minutes, 30 seconds
+shut down the station and you'll be able to go on your way now back to the rest of the tutorial today we're going to cut our part Out 3 mm acrylic that we've
+Chapter 6: Machine setup and focusing
+4:39
+4 minutes, 39 seconds
+gotten out of our scrap in so the first step is that we're going to open the door of the machine and carefully place the sheet down you want to take care to not hit the sheet onto the cutting head
+4:47
+4 minutes, 47 seconds
+or gou honeycomb bed you can place your material anywhere you want in the bed but keeping it Square to the machine's axis is always a
+4:55
+4 minutes, 55 seconds
+good idea once you're ready close the door and move to the control panel tap on a joystick to enter manual move mode on the machine this will allow you to
+5:03
+5 minutes, 3 seconds
+move the laser cutter head with the joystick and you want to move it so that the laser cutter head is roughly in the center of where you want to
+5:16
+5 minutes, 16 seconds
+cut once you're ready tap the autofocus button which will bring up the bed of the machine so that the material boops the laser nozzle to measure where the
+5:23
+5 minutes, 23 seconds
+top of your material is please note that the larger printer is slightly different as it has a autofocus sensor a separate button on the back left of the cutting
+5:32
+5 minutes, 32 seconds
+head now this autofocus feature tells the machine how far away the material is from the Laser's lens which then will help Focus The Beam for the best cut
+5:40
+5 minutes, 40 seconds
+once that's done we can move over to our laser cutter computer and begin to send the file to the laser cutter once we're on our laser cutter computer I've used a USB flash drive to load my file into the
+Chapter 7: Software and print settings
+5:48
+5 minutes, 48 seconds
+computer and I've opened up the inscape you also use an illustrator or your vector software of choice we have a couple different ones installed on the computer but first we're going to want
+5:56
+5 minutes, 56 seconds
+to double check that everything is set up correctly to be read by our epilog software we want to make sure that all my Engravings are filled and all the lines are ready to go and set to thin we
+6:06
+6 minutes, 6 seconds
+also want to make sure that the dimensions of our part are correct so once my file is ready to go we're going to go ahead and hit print and select the epilog printer this will open the epilog
+6:14
+6 minutes, 14 seconds
+dashboard which shows our cutting area on the left and our colorcoded operations on the right there is a camera on the door of the machine that's
+6:21
+6 minutes, 21 seconds
+connected to the dashboard and is sync to the coordinates of the laser this makes it very easy to click and drag your part to wherever you want to cut on your sheet camera is not perfect it is a
+6:30
+6 minutes, 30 seconds
+wide angle lens so you want to make sure you leave a bit of margin around the edge of your part to make sure you don't cut off to the sides it's also important to make sure that you have Focus the
+6:38
+6 minutes, 38 seconds
+machine for the material before positioning the job as being out of focus can skew where the camera thinks the material is but we've already done
+6:45
+6 minutes, 45 seconds
+that so we're good to go there lastly be considerate and place your part smartly to conserve material AKA not in the
+6:52
+6 minutes, 52 seconds
+center of a brand new sheet next we import presets in each operation by clicking a photo with the arrow now this is my my Vector cutting operation so I'm
+7:01
+7 minutes, 1 second
+going to select acrylic 8 in which is roughly the same as 3 mm and then I set my next operation to acrylic engraving
+7:09
+7 minutes, 9 seconds
+and I'm going to move it so that is at the very top of the operations list so it cuts first it is a good idea to work from the inside out when laser cutting
+7:17
+7 minutes, 17 seconds
+so any holes or engraving should be done first before you cut the outside of your part if there is no preset listed for your material talk to a staff member and
+7:26
+7 minutes, 26 seconds
+we can help you configure your settings double check that air assist is on for all these operations this blows a smoke
+7:33
+7 minutes, 33 seconds
+down and away from the workpiece and an nozzle keeping the Optics clean each operation will also show you how long the laser will run for which is
+7:41
+7 minutes, 41 seconds
+important as you are required to stay by the machine as it cuts so budget your time acar once you're ready click print now moving back to the machine tap the
+Chapter 8: Running the job safely
+7:49
+7 minutes, 49 seconds
+three bars to get to the print clue and select your part if you like to confirm your exact positioning you can tap the outline button and machine will start
+7:57
+7 minutes, 57 seconds
+traveling a square pattern around the job if everything looks good click the start
+8:08
+8 minutes, 8 seconds
+button now when the laser cutter is running never leave it unintended always watch your part as it is cutting there is a small but real chance that any cut
+8:16
+8 minutes, 16 seconds
+can start a fire and it's essential that you keep it out in case it does we tolerate multitasking but the cutting must be in your line of sight at all
+8:23
+8 minutes, 23 seconds
+times for many materials you'll see smoke and some cases you may even see the smoke erupt into a small small flame that follows a laser cutter these are
+8:31
+8 minutes, 31 seconds
+normal responses to a laser Beed the important thing to notice is that if the flame grows or SPS to material itself if you any doubts or concerns you can
+8:39
+8 minutes, 39 seconds
+always hit the pause button the fire should immediately stop when the laser does and you can ask one of our staff members to double check your work for you in the rare case of the fire
+8:48
+8 minutes, 48 seconds
+spreading or going on top of the material there are spray bottles located on the desks hit the pause button open the door this will stop the laser but
+8:56
+8 minutes, 56 seconds
+the head may keep moving for a second spray the fire and come find staff member to see if we can help you diagnose what went wrong for serious much larger fires we have CO2 fire
+9:04
+9 minutes, 4 seconds
+signatures located on the table behind you and you can tell it's a CO2 facture by the large black
+9:26
+9 minutes, 26 seconds
+nozzle once the laser is finished cutting wait around 15 seconds until the fan has turned off grab your part and remove the rest of the material from
+Chapter 9: Post-processing and cleanup
+9:33
+9 minutes, 33 seconds
+your machine dispose of any scraps and put
+9:41
+9 minutes, 41 seconds
+the rest of the sheet back in the organizer please cut down or disos of sheets are unlikely to be useful to others we are here to help you with the equipment not clamp up after you
+9:50
+9 minutes, 50 seconds
+similarly please be a good neighbor to other students around you for instance try to do as much up the drawing editing on your own computer or one of our loan on our laptops instead of the laser
+9:58
+9 minutes, 58 seconds
+cutter computers also if you have a lot of work to do please try to split your project in several jobs and take turns with others who may be waiting for the laser cutter we have assembly cables
+10:07
+10 minutes, 7 seconds
+opposite up the laser cutters to have wood acrylic and superglue as well as files to clean up any
+10:20
+10 minutes, 20 seconds
+edges Pro tip do not use any solvents acetone or isopro alcohol to clean acrylic as that could cause damage or
+10:27
+10 minutes, 27 seconds
+dissolved material only use soap and water hi I'm Emily and I'm here with the recap so first you need a vector file that has been properly prepared for
+10:35
+10 minutes, 35 seconds
+laser cutting next you set up your laser cutter by grabbing your material autofocusing importing your settings and then moving your part where you want to
+10:43
+10 minutes, 43 seconds
+cut last but not least print thanks for watching and I hope you learned something feel free to ask the staff about any questions or help on the first
+10:51
+10 minutes, 51 seconds
+cut when you come in go forth and laser cut
+

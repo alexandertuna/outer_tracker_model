@@ -14,7 +14,8 @@ Hardware sizes (tiles, plates, extrusion) are given in MODEL mm.
 Values marked PLACEHOLDER are rough guesses: replace them from tkLayout.
 
 Requires:  pip install build123d
-Optional:  pip install ocp_viewer   (live 3D viewer in VS Code)
+Optional:  pip install ocp_viewer   (live 3D viewer in the browser:
+                                     run `python -m ocp_viewer` first)
 
 Outputs:   outer_tracker_model.step  (open in FreeCAD, Fusion, Onshape, ...)
            outer_tracker_model.stl   (open in any mesh viewer, e.g. https://3dviewer.net)
@@ -276,13 +277,16 @@ export_stl(model, "outer_tracker_model.stl")
 print("Wrote outer_tracker_model.step and outer_tracker_model.stl")
 
 try:
-    from ocp_viewer import show
+    from ocp_viewer import show          # standalone viewer: python -m ocp_viewer
 except ImportError:
-    show = None
+    try:
+        from ocp_vscode import show      # VS Code OCP CAD Viewer
+    except ImportError:
+        show = None
 if show is not None:
     try:
         show(model)
     except Exception as err:
         print(f"(Viewer not reachable, skipped: {err.__class__.__name__}. "
-              "Open the OCP CAD Viewer in VS Code, or run "
-              "`python -m ocp_viewer` in another terminal first.)")
+              "Start it first with `python -m ocp_viewer` and open "
+              "http://127.0.0.1:3939 in a browser.)")

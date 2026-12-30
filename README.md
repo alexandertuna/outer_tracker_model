@@ -25,9 +25,9 @@ off-the-shelf aluminum extrusion.
 - **Not in the first version:** an LED/track-display system.
 
 ### Guiding principle: "everything from flat sheet"
-Structural parts and modules are cut from cheap flat sheet (plywood/MDF,
-acrylic, PVC, polycarbonate). Angles that flat parts can't provide come from
-small 3D-printed parts.
+Structural parts and modules are cut from flat sheet, mostly on a laser
+cutter. Angles are cut into the plane of flat parts (see the TBPS fins), so the
+build needs **no 3D printing**: laser cutter, drill and hand tools only.
 
 ### Frame (T-slot aluminum extrusion)
 - **Three vertical posts**, all in the cut plane:
@@ -69,16 +69,35 @@ on T-nuts. The beam pipe only keeps parts concentric.
 
 ### TBPS (inner barrel, PS modules): three independent layer units
 Each layer is one self-contained substructure, as in the real detector:
-- **Shell:** a rolled half-cylinder of clear polycarbonate or PETG (~0.75–1 mm
-  sheet, cold-bent), slightly inside the layer's module radius. It runs from
+- **Shell:** a rolled half-cylinder of clear polycarbonate (0.5 mm for layer
+  1, 0.75–1 mm for layers 2–3, cold-bent; acrylic would crack at these radii),
+  slightly inside the layer's module radius. Polycarbonate must not go on the
+  laser, so holes are drilled through a laser-cut drilling template. Rings
+  attach to the shell with small machine screws (or VHB tape for the
+  prototype). It runs from
   z = 0 to the barrel end and is bolted at its four corners, where its
   straight edges cross the z = 0 and barrel-end posts. Use two fasteners or a
   long bracket at each corner to resist twisting.
 - **Flat section:** planks along z carrying the flat modules, ending in a flat
   half-ring.
-- **Tilted section:** 12 half-rings per layer (z > 0). Each one is a thin,
-  flat, laser-cut half-annulus. **3D-printed wedges** on the ring set each
-  module tile's tilt angle. Spacers set the ring-to-ring z gaps.
+- **Tilted section:** 12 half-rings per layer (z > 0). Each one is a flat,
+  laser-cut half-annulus of 3 mm cast acrylic. Spacers set the ring-to-ring z
+  gaps.
+- **Fins hold the tilted modules.** A fin is a small flat laser-cut piece (3 mm
+  cast acrylic) standing perpendicular to the ring in the r-z plane. Its top
+  edge is cut at the module's tilt angle (the angle lies in the plane of the
+  sheet, so the laser cuts it exactly). A tab on the fin's bottom drops into a
+  laser-cut slot in the ring, which sets its position; a drop of acrylic
+  solvent cement fixes it. The module is glued onto the angled edge.
+- **All modules sit on the ring face toward the interaction point** (the −z
+  face), so a particle from the IP reaches the module before the support.
+  Neighbouring modules overlap in φ, so fins **alternate between a short and a
+  tall height** (6 mm and 16 mm from ring face to module centre in the
+  prototype); neighbours then sit at different distances and clear each other.
+  A fin is one sheet thick in φ, so fins never collide even where modules
+  overlap.
+- Count: one fin per tilted module, 12 × (9 + 13 + 18) = 480 for the model. If
+  thin modules droop on a single fin edge, use two fins per module.
 - The rings and end connections hold the shell's shape.
 
 ### TEDD (endcap)
@@ -88,22 +107,57 @@ Each layer is one self-contained substructure, as in the real detector:
 - The dees bolt to the top and bottom beams at their straight edges and are
   centered on the beam pipe.
 
-### Modules (~3,300 tiles)
-- Printed artwork on 2 mm PVC foam board (or a stiff laminated sheet). Print
-  one sensor on the front and the other on the back, so each tile reads as a
-  two-sensor module. 2 mm also roughly matches the half-scale sensor spacing.
-- **Model sizes:** 2S tiles are 50 × 50 mm (10 × 10 cm at full scale); PS tiles
-  are 50 × 25 mm (10 × 5 cm at full scale).
-- **Cutting:** print on a grid with cut marks and cut with a guillotine or
-  rotary trimmer. Print a tile ID on the back to make placement easier.
-- **Colors:** PS blue, 2S red; optionally also by sensor spacing.
-- **Attachment:** double-sided foam tape or glue dots (to be tested).
+### Modules (~3,300)
+- **Every module is identical in construction**; no special "hero" modules.
+- **Two sheets glued together** (two sensor layers). The seam between them
+  shows the double layer; no spacers needed.
+- **Material:** two-tone laser-engraving acrylic (e.g. Rowmark LaserMax-type
+  sign stock): a thin coloured cap over a white core. Laser engraving removes
+  the cap, so the pattern shows white. 2S red, PS blue. Each sheet is engraved
+  on its outward face.
+- **Thickness:** leaning toward ~0.6 mm (0.025") sheets for a 1.2 mm module,
+  about 9–10 kg for all modules. 1.6 mm (1/16") sheets work geometrically but
+  give ~25 kg. For thin sheets, confirm the product is laser-*cuttable* (not just
+  engravable) and bonds with acrylic solvent cement (else CA glue), and check
+  stiffness on the fins. Avoid ABS stock: it shouldn't be laser-cut.
+- **Pattern** (exaggerated so it's visible from ~1 m):
+  - Strips at 1 mm pitch, in two rows separated by a break (as on the real
+    sensors). 2S: 2 × 48 strips per sensor; PS-s: 2 × 48.
+  - PS macro-pixels: 1 mm pitch × 8 rows (≈1 × 2.9 mm), 384 per sensor.
+  - 1 mm unpatterned border at the edges.
+  - Open choice: engrave thin lines between elements ("gaps") or the elements
+    themselves ("strips"); compare on a test coupon.
+- **Model sizes:** 2S modules 50 × 50 mm (10 × 10 cm full scale); PS modules
+  50 × 25 mm (10 × 5 cm full scale).
+- **Production:** engrave the pattern and cut the module outlines in the same
+  laser job. A 2 × 3 ft sheet holds roughly 370–430 PS-sized pieces (~190
+  two-layer PS modules); the TBPS (738 modules) needs ~4 sheets. Time a test
+  sheet first; the macro-pixel faces will probably dominate engraving time.
+- **Placement:** the laser **scores** (vector-engraves) module outlines and IDs
+  onto flat supports (dees, ladders, planks) in the same job that cuts them, so
+  every outline is in exactly the right place.
 - **Count from the current model:** 1,427 PS + 1,861 2S = 3,288.
 
 ### Display extras (planned, details open)
 - A clear front panel or low barrier to protect the model in a busy hallway.
 - Teaching aids: CMS axes, an η scale, a short explanatory sign.
 - Optional ghost outlines of the Inner Tracker and the outer support tube.
+
+## Fabrication and materials
+
+- **Laser cutter:** UCSD Makerspace Laser Cutter Studio (Epilog lasers:
+  three 2 × 3 ft beds, one 2 × 4 ft). They are computer-controlled: cut and
+  score lines come from vector files (usually chosen by line colour), raster
+  engraving from filled areas. Ask staff for their file conventions and
+  allowed materials. TBPS half-rings fit the 2 × 3 ft beds; dees and TB2S
+  half-wheels (~1.1 × 0.55 m) fit only the 2 × 4 ft bed, just barely.
+- **Never laser-cut PVC** (chlorine gas) or polycarbonate (burns/yellows).
+- **Half-rings and fins:** 3 mm cast acrylic (cuts cleanly, engraves frosty
+  white; extruded acrylic engraves poorly). Snug slots, then solvent cement;
+  acrylic cracks under tight press fits.
+- **Terminology:** *scoring* / *vector engraving* traces outlines (fast);
+  *raster engraving* fills areas line by line (slow). *Test coupons* are small
+  cheap pieces that test one process (kerf, fit, bend).
 
 ## Reference geometry (full scale)
 
@@ -146,30 +200,49 @@ It takes about 15 s and writes:
   Onshape). About 66 MB.
 - `outer_tracker_model.stl`: a mesh for quick viewing (e.g. https://3dviewer.net).
 
-**Optional interactive viewer:** `pip install ocp_viewer`, then either open the
-OCP CAD Viewer in VS Code, or run `python -m ocp_viewer` in another terminal
-before running the script. If no viewer is running, the script skips that step.
+**Optional interactive viewer:** `pip install ocp_viewer`, run
+`python -m ocp_viewer` in another terminal, and open http://127.0.0.1:3939 in a
+browser; then run any script and the model appears there. (The VS Code OCP CAD
+Viewer, `ocp_vscode`, also works as a fallback.) If no viewer is running, the
+scripts skip that step.
 
 Set `INCLUDE_MODULES = False` for a fast, structure-only build.
 
 Units: detector geometry is written in **full-scale mm** and converted with
 `S()`; hardware sizes (tiles, plates, extrusion) are in **model mm**.
 
+Other scripts (same install, same outputs pattern):
+- `tbps_prototype.py`: the layer-1 outermost-z tilted half-ring prototype
+  (tilt ≈ 78°), with slots, all 9 fins (alternating heights) and all 9 modules
+  on the IP-facing face, plus a short shell section. Runs a clearance check
+  over all 9 positions (neighbouring modules, fins vs. neighbours); it passes
+  with 1.0 and 1.6 mm sheets. Constants at the top (`FACE`, `FIN_HEIGHTS`,
+  `SHEET_T`, slot clearance, ...).
+- `module2S.py`, `modulePS.py`: one module each, built from two-tone sheets
+  with the engraved strip / macro-pixel pattern. Pattern sizes, sheet and cap
+  thickness, `ENGRAVE` mode and (PS) `STRIPS_ON_TOP` are constants at the top.
+
+The main model still uses 2 mm placeholder tiles and has no clearance check;
+the fins are only in `tbps_prototype.py` so far.
+
 ## Next steps
 
-1. **Prototype a tilted TBPS ring** (de-risking). Use the hardest ring: the
-   outermost-z ring of layer 1, which has the steepest tilt and 9 tiles at
-   half phi.
-   - First cut a kerf/fit test coupon for the slot and tab fits.
-   - Laser-cut the half-ring, 3D-print the tilt wedges, and make PS tiles
-     from sheet.
-   - Roll a short test shell (20–30 cm) and check that the ring holds it round
-     and the corner brackets hold without creep.
-   - **Time every step** and extrapolate to ~3,300 tiles and 36 half-rings.
-2. Replace the PLACEHOLDER values (tilt angles, double-disk gap, dee radii,
+1. **Cut files for the tilted-ring prototype:** export the half-ring (with fin
+   slots) and the 9 fins from `tbps_prototype.py` as a flat DXF/SVG for the
+   Epilog, plus the 18 module pieces with the engraved pattern and outlines.
+2. **Prototype the ring** (de-risking), with the outermost-z ring of layer 1:
+   - Cut a kerf/fit coupon first for the slot–tab fit, and engraving coupons
+     ("gaps" vs "strips", engraving settings) on the chosen two-tone sheet.
+   - Cut the ring, fins and modules; roll a short (20–30 cm) polycarbonate shell
+     section and attach the ring.
+   - Check fin stiffness with thin modules (one vs. two fins per module).
+   - **Time every step**, including engraving a dense macro-pixel patch, and
+     extrapolate to the full build (~3,300 modules, 36 half-rings, 480 fins).
+3. Bring the main model up to date: actual module thickness, fins on the tilted
+   rings, and a clearance check for the TB2S and TEDD, where neighbouring
+   modules also overlap in φ.
+4. Replace the PLACEHOLDER values (tilt angles, double-disk gap, dee radii,
    last tilted-ring z) with a tkLayout export.
-3. Add the tilt wedges, spacers and brackets to the model.
-4. Export the flat parts as DXF for laser cutting, and generate printable
-   tile sheets.
-5. Build a parts and materials list (tiles per layer, sheet area, extrusion
-   cut list).
+5. Export cut files for all flat parts (with scored module outlines and IDs),
+   and build a parts and materials list (sheets, extrusion cut list,
+   hardware).

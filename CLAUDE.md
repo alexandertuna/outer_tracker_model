@@ -17,8 +17,10 @@ modules, stubs, tkLayout) needs no explaining.
   0.5). Hardware sizes (tile thickness, plates, extrusion) in model mm.
 - Mark guessed numbers with `PLACEHOLDER` comments. Prefer real values from
   tkLayout or CMS documents, and cite where they came from.
-- **Design principle:** "everything from flat sheet." Prefer flat, cuttable
-  parts; use 3D-printed parts only for angles or clips flat parts can't give.
+- **Design principle:** "everything from flat sheet." Prefer flat parts cut on
+  a laser cutter (UCSD Makerspace Epilogs: 2 × 3 ft and 2 × 4 ft beds). Put
+  angles in the plane of a flat part (like the TBPS fins). No 3D printing.
+- Never plan to laser-cut PVC, polycarbonate or ABS.
 - Curved supports are half-annuli ("D" shapes) with their straight edges on
   x = 0, where they attach to the frame. The beam pipe only does centering.
 - The LED/track display is deferred; don't add it unless asked.
@@ -29,16 +31,28 @@ modules, stubs, tkLayout) needs no explaining.
 - **Half-ring:** a thin flat plate for one ring of tilted TBPS modules.
 - **Dee:** one TEDD disk at half phi.
 - **Shell:** the rolled polycarbonate half-cylinder that unifies a TBPS layer.
+- **Fin:** a flat acrylic piece in the r-z plane, tabbed into a slot in a tilted
+  half-ring, whose angled top edge holds one module at its tilt. Fins alternate
+  short/tall so overlapping neighbours clear; all modules on the IP-facing face.
+- **Module:** two glued sheets of two-tone engraving acrylic, engraved with
+  exaggerated strips (1 mm pitch, two rows) or macro-pixels (1 mm × 8 rows).
 
 ## Code
 - `outer_tracker_model.py`: build123d model; exports STEP and STL. Runs in
-  about 15 s with modules, much faster with `INCLUDE_MODULES = False`.
+  about 15 s with modules, much faster with `INCLUDE_MODULES = False`. Still
+  uses 2 mm placeholder tiles and doesn't yet include fins.
+- `tbps_prototype.py`: one tilted half-ring with slots, fins and modules, plus a
+  clearance check. `module2S.py`, `modulePS.py`: single engraved modules.
+- `CONVO.md`: the chronological record of the design conversation that led
+  here. README.md has the decisions; read CONVO.md for the reasoning.
 - When changing geometry, rerun the script and check the module count and
-  overall size it prints. Look at the result (STL or the OCP viewer) before
+  overall size it prints. Look at the result (STL, or the standalone `ocp_viewer` the user runs) before
   reporting success.
 - Don't commit the generated STEP/STL files (the STEP is ~66 MB).
 
 ## Current priorities
-See "Next steps" in README.md. The immediate one is prototyping a tilted TBPS
-ring, so code that produces cut files (DXF) and printable tile sheets for a
-single ring is the most useful next contribution.
+See "Next steps" in README.md. The immediate one is the tilted-ring
+prototype: laser cut files (DXF/SVG) for the half-ring with slots, the 9 fins,
+and the 18 engraved module pieces. Ask the user for the makerspace's file
+conventions (line colours/widths for cut vs. score vs. raster) before
+finalizing the export format.

@@ -81,11 +81,15 @@ export_stl(module, "module2S.stl")
 print("Wrote module2S.step and module2S.stl")
 
 try:
-    from ocp_viewer import show
+    from ocp_viewer import show          # standalone viewer: python -m ocp_viewer
 except ImportError:
-    show = None
+    try:
+        from ocp_vscode import show      # VS Code OCP CAD Viewer
+    except ImportError:
+        show = None
 if show is not None:
     try:
         show(module)
     except Exception as err:
-        print(f"(Viewer not reachable, skipped: {err.__class__.__name__}.)")
+        print(f"(Viewer not reachable, skipped: {err.__class__.__name__}. "
+              "Start it first with `python -m ocp_viewer`.)")

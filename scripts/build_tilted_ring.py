@@ -22,21 +22,23 @@ import math
 from build123d import (Box, Cylinder, Polygon, Plane, Pos, Rot, Compound, Color,
                        extrude, export_step, export_stl)
 
-SIDE = +1                     # +1: x > 0 half is built (as in build_detector.py)
+from outer_tracker_model.parameters import (
+    S, SIDE,
+    TBPS_R, TBPS_RODS_FULL_PHI, TBPS_TILT_ZMAX,
+    PS_PHI, PS_LONG, SHEET_T,
+    RING_T, RING_HALF_WIDTH, SHELL_T, SHELL_GAP,
+)
 
-# Ring geometry (model mm). PLACEHOLDER values from build_detector.py.
-R_MOD = 249.4 * 0.5           # module-centre radius, TBPS layer 1
-Z_RING = 1150.0 * 0.5         # z of the outermost tilted ring
-N_MODULES = 9                 # half phi (18 in full phi)
+# Ring geometry (model mm)
+R_MOD = S(TBPS_R[0])          # module-centre radius, TBPS layer 1
+Z_RING = S(TBPS_TILT_ZMAX)    # z of the outermost tilted ring
+N_MODULES = TBPS_RODS_FULL_PHI[0] // 2           # half phi
 TILT = math.degrees(math.atan2(Z_RING, R_MOD))   # PLACEHOLDER: module faces the IP
 
-RING_T = 3.0                  # ring sheet thickness
-RING_RIN = R_MOD - 30.0       # sits on the shell
-RING_ROUT = R_MOD + 20.0
-SHELL_T, SHELL_LEN = 1.0, 60.0
+RING_RIN = R_MOD - SHELL_GAP  # sits on the shell
+RING_ROUT = R_MOD + RING_HALF_WIDTH
+SHELL_LEN = 60.0
 
-SHEET_T = 1.0                 # one sensor layer (two glued sheets = one module)
-MOD_PHI, MOD_LONG = 50.0, 25.0  # PS tile: phi width x long side
 FIN_T = 3.0                   # fin sheet thickness
 FIN_HALF_LEN = 8.0            # fin half-length in r
 FACE = -1                     # -1: modules on the IP-facing (-z) face of the ring
@@ -73,7 +75,7 @@ def module(i):
     _, z_c = module_center(i)
     layers = []
     for k, off in enumerate((-SHEET_T / 2, SHEET_T / 2)):     # two glued sheets
-        sheet = Pos(off, 0, 0) * Box(SHEET_T, MOD_PHI, MOD_LONG)
+        sheet = Pos(off, 0, 0) * Box(SHEET_T, PS_PHI, PS_LONG)
         sheet = Rot(0, 0, phi_of(i)) * Pos(R_MOD, 0, z_c) * Rot(0, -TILT, 0) * sheet
         sheet.color = Color(0.25, 0.45, 0.95) if k == 0 else Color(0.55, 0.70, 1.00)
         layers.append(sheet)
@@ -128,7 +130,7 @@ for i in range(N_MODULES):
         if abs(i - j) == 1:
             clash += (all_fins[i] & all_mods[j]).volume
 print(f"Tilt {TILT:.1f} deg, phi pitch {180 / N_MODULES:.1f} deg, "
-      f"arc per module {math.pi * R_MOD / N_MODULES:.1f} mm vs width {MOD_PHI:.0f} mm")
+      f"arc per module {math.pi * R_MOD / N_MODULES:.1f} mm vs width {PS_PHI:.0f} mm")
 print(f"Clash volume over all 9 positions: {clash:.3f} mm^3 (should be 0)")
 
 model = Compound(children=[ring, shell, *fins, *modules], label="TBPS tilted ring prototype")

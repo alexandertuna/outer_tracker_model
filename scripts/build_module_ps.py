@@ -16,10 +16,11 @@ All sizes are MODEL mm (half scale).
 """
 from build123d import Box, Pos, Compound, Color, export_step, export_stl
 
+from outer_tracker_model.parameters import PS_PHI, PS_LONG, SHEET_T
+
 # ---- Module and sheet ------------------------------------------------------
-MODULE_W = 50.0        # across the strips / pixel columns (the precise direction)
-MODULE_L = 25.0        # along the strips / pixel rows
-SHEET_T = 0.8          # one sensor sheet (1/32" LaserMax-style two-tone acrylic)
+MODULE_W = PS_PHI      # across the strips / pixel columns (the precise direction)
+MODULE_L = PS_LONG     # along the strips / pixel rows
 CAP_T = 0.08           # coloured cap layer = engraving depth
 EDGE_MARGIN = 1.0      # border with no pattern
 LINE_W = 0.2           # width of an engraved line (when ENGRAVE = "gaps")

@@ -39,9 +39,11 @@ modules, stubs, tkLayout) needs no explaining.
 
 ## Code
 - Dont run `git commit` or `git push`. Alex will always handle that.
+- `src/outer_tracker_model/parameters.py`: dimensions used by more than one
+  script. Values only one script needs stay at the top of that script.
 - `scripts/build_detector.py`: build123d model; exports STEP and STL to `output/`. Runs in
   about 15 s with modules, much faster with `INCLUDE_MODULES = False`. Still
-  uses 2 mm placeholder tiles and doesn't yet include fins.
+  draws modules as plain tiles and doesn't yet include fins.
 - `scripts/build_tilted_ring.py`: one tilted half-ring with slots, fins and modules, plus a
   clearance check. `scripts/build_module_2s.py`, `scripts/build_module_ps.py`: single engraved modules.
 - `docs/design_conversation.md`: the chronological record of the design conversation that led

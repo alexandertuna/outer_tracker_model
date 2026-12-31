@@ -12,6 +12,7 @@ right. SIDE = -1 mirrors the model.
 Detector geometry below is given in FULL-SCALE mm and multiplied by SCALE.
 Hardware sizes (tiles, plates, extrusion) are given in MODEL mm.
 Values marked PLACEHOLDER are rough guesses: replace them from tkLayout.
+Dimensions shared with other scripts are in outer_tracker_model.parameters.
 
 Requires:  pip install -e .
 Run:       python scripts/build_detector.py   (from the repo root)
@@ -23,15 +24,14 @@ Outputs:   output/outer_tracker_model.step  (open in FreeCAD, Fusion, Onshape, .
 import math
 from build123d import Box, Cylinder, Pos, Rot, Compound, Color, export_step, export_stl
 
-SCALE = 0.5
-SIDE = +1                # +1: build x > 0 (endcap on viewer's right); -1: mirror
+from outer_tracker_model.parameters import (
+    S, SIDE,
+    TBPS_R, TBPS_RODS_FULL_PHI, TBPS_TILT_ZMAX,
+    PS_PHI, PS_LONG, SS_PHI, SS_LONG, MODULE_T,
+    RING_T, RING_HALF_WIDTH, SHELL_T, SHELL_GAP,
+)
+
 INCLUDE_MODULES = True   # set False for a fast, structure-only build
-
-
-def S(full_mm):
-    """Full-scale mm -> model mm."""
-    return full_mm * SCALE
-
 
 # --------------------------------------------------------------------------
 # Detector parameters (FULL-SCALE mm)
@@ -44,12 +44,9 @@ TB2S_LADDERS_FULL_PHI = [48, 60, 76]
 TB2S_MODS_PER_LADDER = 12
 
 # TBPS: flat section (rods) + 12 tilted rings per layer for z > 0
-TBPS_R = [249.4, 371.7, 522.7]
-TBPS_RODS_FULL_PHI = [18, 26, 36]        # also modules per tilted ring
 TBPS_FLAT_MODS_FULL_Z = [7, 11, 15]      # flat modules along a rod, both z sides
 TBPS_FLAT_PITCH = 45.0                   # z pitch of flat modules
 TBPS_N_TILTED = 12
-TBPS_TILT_ZMAX = 1150.0                  # PLACEHOLDER: z of last tilted ring
 
 # TEDD: 5 double-disks, each = 2 dees in half phi
 TEDD_Z = [1311.8, 1550.0, 1853.4, 2216.19, 2650.0]
@@ -62,14 +59,7 @@ TEDD_2S_RINGS = 5
 # --------------------------------------------------------------------------
 # Hardware (MODEL mm)
 # --------------------------------------------------------------------------
-TILE_T = 2.0                 # module tile thickness (2 mm PVC)
-PS_PHI, PS_LONG = 50.0, 25.0 # PS tile: 10 x 5 cm at full scale
-SS_PHI, SS_LONG = 50.0, 50.0 # 2S tile: 10 x 10 cm at full scale
 PLANK_T = 3.0                # ladder / plank thickness
-RING_T = 3.0                 # tilted half-ring plate thickness
-RING_HALF_WIDTH = 20.0       # radial half-width of tilted half-ring
-SHELL_T = 1.0                # rolled polycarbonate shell
-SHELL_GAP = 30.0             # shell radius = layer radius - this
 DEE_T = 6.0                  # dee plate thickness
 PROFILE = 20.0               # T-slot base size (2020 / 2040)
 BEAMPIPE_R = 12.7            # 1" tube
@@ -104,13 +94,13 @@ def half_phi_angles(n_full):
 
 def barrel_tile(r, phi, z, w_phi, l_z, tilt=0.0):
     """Tile whose normal points radially, tilted by `tilt` deg toward +z."""
-    tile = Box(TILE_T, w_phi, l_z)
+    tile = Box(MODULE_T, w_phi, l_z)
     return Rot(0, 0, phi) * Pos(r, 0, z) * Rot(0, -tilt, 0) * tile
 
 
 def disk_tile(r, phi, z, w_phi, l_r):
     """Tile lying in an r-phi plane (normal along z)."""
-    return Rot(0, 0, phi) * Pos(r, 0, z) * Box(l_r, w_phi, TILE_T)
+    return Rot(0, 0, phi) * Pos(r, 0, z) * Box(l_r, w_phi, MODULE_T)
 
 
 def strut_xy(p1, p2, z, size=PROFILE):
@@ -148,7 +138,7 @@ for r_full, n_lad in zip(TB2S_R, TB2S_LADDERS_FULL_PHI):
         if INCLUDE_MODULES:
             for j in range(TB2S_MODS_PER_LADDER):
                 side = 1 if j % 2 == 0 else -1     # alternate ladder faces
-                rr = r + side * (PLANK_T + TILE_T) / 2
+                rr = r + side * (PLANK_T + MODULE_T) / 2
                 tb2s_mods.append(barrel_tile(rr, phi, (j + 0.5) * pitch, SS_PHI, SS_LONG))
                 counts["2S"] += 1
 parts += [group(tb2s_struct, "TB2S structure", COL_STRUCT)]
@@ -169,7 +159,7 @@ for layer, (r_full, n_rod, n_flat_full) in enumerate(
     n_flat = (n_flat_full + 1) // 2                 # z = 0 module is cut in half
     z_flat_end = S((n_flat - 1) * TBPS_FLAT_PITCH) + PS_LONG / 2
     for phi in half_phi_angles(n_rod):
-        struct.append(Rot(0, 0, phi) * Pos(r - (PLANK_T + TILE_T) / 2, 0, z_flat_end / 2)
+        struct.append(Rot(0, 0, phi) * Pos(r - (PLANK_T + MODULE_T) / 2, 0, z_flat_end / 2)
                       * Box(PLANK_T, PS_PHI, z_flat_end))
         if INCLUDE_MODULES:
             for j in range(n_flat):
@@ -217,7 +207,7 @@ for d, z_full in enumerate(TEDD_Z):
         # alternate rings between the 4 dee faces of the double-disk
         zd = z_dees[(i // 2) % 2]
         face = 1 if i % 2 == 0 else -1
-        z = zd + face * (DEE_T + TILE_T) / 2
+        z = zd + face * (DEE_T + MODULE_T) / 2
         n_full = math.ceil(2 * math.pi * rr / (w * 0.95) / 2) * 2
         for phi in half_phi_angles(n_full):
             (tedd_ps if is_ps else tedd_2s).append(disk_tile(rr, phi, z, w, l))

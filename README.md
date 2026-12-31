@@ -115,9 +115,8 @@ Each layer is one self-contained substructure, as in the real detector:
   sign stock): a thin coloured cap over a white core. Laser engraving removes
   the cap, so the pattern shows white. 2S red, PS blue. Each sheet is engraved
   on its outward face.
-- **Thickness:** leaning toward ~0.6 mm (0.025") sheets for a 1.2 mm module,
-  about 9–10 kg for all modules. 1.6 mm (1/16") sheets work geometrically but
-  give ~25 kg. For thin sheets, confirm the product is laser-*cuttable* (not just
+- **Thickness:** 0.6 mm sheets, so a module is 1.2 mm thick; about 9–10 kg
+  for all modules. Before buying, confirm the product is laser-*cuttable* (not just
   engravable) and bonds with acrylic solvent cement (else CA glue), and check
   stiffness on the fins. Avoid ABS stock: it shouldn't be laser-cut.
 - **Pattern** (exaggerated so it's visible from ~1 m):
@@ -208,6 +207,9 @@ scripts skip that step.
 
 Set `INCLUDE_MODULES = False` for a fast, structure-only build.
 
+Dimensions used by more than one script are in
+`src/outer_tracker_model/parameters.py`; the rest are at the top of each script.
+
 Units: detector geometry is written in **full-scale mm** and converted with
 `S()`; hardware sizes (tiles, plates, extrusion) are in **model mm**.
 
@@ -216,13 +218,13 @@ Other scripts (same install, same outputs pattern):
   (tilt ≈ 78°), with slots, all 9 fins (alternating heights) and all 9 modules
   on the IP-facing face, plus a short shell section. Runs a clearance check
   over all 9 positions (neighbouring modules, fins vs. neighbours); it passes
-  with 1.0 and 1.6 mm sheets. Constants at the top (`FACE`, `FIN_HEIGHTS`,
-  `SHEET_T`, slot clearance, ...).
+  with 0.6 mm sheets. Constants at the top (`FACE`, `FIN_HEIGHTS`,
+  slot clearance, ...).
 - `scripts/build_module_2s.py`, `scripts/build_module_ps.py`: one module each, built from two-tone sheets
-  with the engraved strip / macro-pixel pattern. Pattern sizes, sheet and cap
+  with the engraved strip / macro-pixel pattern. Pattern sizes, cap
   thickness, `ENGRAVE` mode and (PS) `STRIPS_ON_TOP` are constants at the top.
 
-The main model still uses 2 mm placeholder tiles and has no clearance check;
+The main model draws modules as plain tiles and has no clearance check;
 the fins are only in `scripts/build_tilted_ring.py` so far.
 
 ## Next steps
@@ -238,7 +240,7 @@ the fins are only in `scripts/build_tilted_ring.py` so far.
    - Check fin stiffness with thin modules (one vs. two fins per module).
    - **Time every step**, including engraving a dense macro-pixel patch, and
      extrapolate to the full build (~3,300 modules, 36 half-rings, 480 fins).
-3. Bring the main model up to date: actual module thickness, fins on the tilted
+3. Bring the main model up to date: fins on the tilted
    rings, and a clearance check for the TB2S and TEDD, where neighbouring
    modules also overlap in φ.
 4. Replace the PLACEHOLDER values (tilt angles, double-disk gap, dee radii,

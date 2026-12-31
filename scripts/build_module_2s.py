@@ -9,8 +9,8 @@ from both sides of the module.
 The real 2S sensor has two rows of ~5 cm strips at 90 um pitch. Here the pitch
 is exaggerated (1 mm by default) so the strips are visible at hallway distance.
 
-Run:     python module2S.py
-Outputs: module2S.step, module2S.stl
+Run:     python scripts/build_module_2s.py   (from the repo root)
+Outputs: output/module2S.step, output/module2S.stl
 All sizes are MODEL mm (half scale).
 """
 from build123d import Box, Pos, Compound, Color, export_step, export_stl
@@ -76,9 +76,9 @@ print(f"2S module {MODULE_W:.0f} x {MODULE_L:.0f} x {2 * SHEET_T:.1f} mm")
 print(f"Per sensor: {N_STRIP_ROWS} rows x {n} strips = {N_STRIP_ROWS * n} strips "
       f"({STRIP_PITCH} mm pitch, engraving '{ENGRAVE}')")
 
-export_step(module, "module2S.step")
-export_stl(module, "module2S.stl")
-print("Wrote module2S.step and module2S.stl")
+export_step(module, "output/module2S.step")
+export_stl(module, "output/module2S.stl")
+print("Wrote output/module2S.step and output/module2S.stl")
 
 try:
     from ocp_viewer import show          # standalone viewer: python -m ocp_viewer

@@ -38,13 +38,14 @@ modules, stubs, tkLayout) needs no explaining.
   exaggerated strips (1 mm pitch, two rows) or macro-pixels (1 mm × 8 rows).
 
 ## Code
-- `outer_tracker_model.py`: build123d model; exports STEP and STL. Runs in
+- Dont run `git commit` or `git push`. Alex will always handle that.
+- `scripts/build_detector.py`: build123d model; exports STEP and STL to `output/`. Runs in
   about 15 s with modules, much faster with `INCLUDE_MODULES = False`. Still
   uses 2 mm placeholder tiles and doesn't yet include fins.
-- `tbps_prototype.py`: one tilted half-ring with slots, fins and modules, plus a
-  clearance check. `module2S.py`, `modulePS.py`: single engraved modules.
-- `CONVO.md`: the chronological record of the design conversation that led
-  here. README.md has the decisions; read CONVO.md for the reasoning.
+- `scripts/build_tilted_ring.py`: one tilted half-ring with slots, fins and modules, plus a
+  clearance check. `scripts/build_module_2s.py`, `scripts/build_module_ps.py`: single engraved modules.
+- `docs/design_conversation.md`: the chronological record of the design conversation that led
+  here. README.md has the decisions; this file has the reasoning.
 - When changing geometry, rerun the script and check the module count and
   overall size it prints. Look at the result (STL, or the standalone `ocp_viewer` the user runs) before
   reporting success.

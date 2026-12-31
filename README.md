@@ -186,21 +186,21 @@ Sources:
 
 ## Software
 
-`outer_tracker_model.py` builds the full 3D model with
+`scripts/build_detector.py` builds the full 3D model with
 [build123d](https://github.com/gumyr/build123d), a Python CAD library on the
 OpenCascade kernel.
 
 ```
-pip install build123d
-python outer_tracker_model.py
+pip install -e .
+python scripts/build_detector.py
 ```
 
-It takes about 15 s and writes:
-- `outer_tracker_model.step`: exact solids, colored by group (FreeCAD, Fusion,
+Run the scripts from the repo root. This one takes about 15 s and writes:
+- `output/outer_tracker_model.step`: exact solids, colored by group (FreeCAD, Fusion,
   Onshape). About 66 MB.
-- `outer_tracker_model.stl`: a mesh for quick viewing (e.g. https://3dviewer.net).
+- `output/outer_tracker_model.stl`: a mesh for quick viewing (e.g. https://3dviewer.net).
 
-**Optional interactive viewer:** `pip install ocp_viewer`, run
+**Optional interactive viewer** (installed with the package): run
 `python -m ocp_viewer` in another terminal, and open http://127.0.0.1:3939 in a
 browser; then run any script and the model appears there. (The VS Code OCP CAD
 Viewer, `ocp_vscode`, also works as a fallback.) If no viewer is running, the
@@ -212,23 +212,23 @@ Units: detector geometry is written in **full-scale mm** and converted with
 `S()`; hardware sizes (tiles, plates, extrusion) are in **model mm**.
 
 Other scripts (same install, same outputs pattern):
-- `tbps_prototype.py`: the layer-1 outermost-z tilted half-ring prototype
+- `scripts/build_tilted_ring.py`: the layer-1 outermost-z tilted half-ring prototype
   (tilt ≈ 78°), with slots, all 9 fins (alternating heights) and all 9 modules
   on the IP-facing face, plus a short shell section. Runs a clearance check
   over all 9 positions (neighbouring modules, fins vs. neighbours); it passes
   with 1.0 and 1.6 mm sheets. Constants at the top (`FACE`, `FIN_HEIGHTS`,
   `SHEET_T`, slot clearance, ...).
-- `module2S.py`, `modulePS.py`: one module each, built from two-tone sheets
+- `scripts/build_module_2s.py`, `scripts/build_module_ps.py`: one module each, built from two-tone sheets
   with the engraved strip / macro-pixel pattern. Pattern sizes, sheet and cap
   thickness, `ENGRAVE` mode and (PS) `STRIPS_ON_TOP` are constants at the top.
 
 The main model still uses 2 mm placeholder tiles and has no clearance check;
-the fins are only in `tbps_prototype.py` so far.
+the fins are only in `scripts/build_tilted_ring.py` so far.
 
 ## Next steps
 
 1. **Cut files for the tilted-ring prototype:** export the half-ring (with fin
-   slots) and the 9 fins from `tbps_prototype.py` as a flat DXF/SVG for the
+   slots) and the 9 fins from `scripts/build_tilted_ring.py` as a flat DXF/SVG for the
    Epilog, plus the 18 module pieces with the engraved pattern and outlines.
 2. **Prototype the ring** (de-risking), with the outermost-z ring of layer 1:
    - Cut a kerf/fit coupon first for the slot–tab fit, and engraving coupons

@@ -54,4 +54,4 @@ d.append(draw.Line(30, 20, 0, 10,
 
 d.set_pixel_scale(2)  # Set number of pixels per geometry unit
 #d.set_render_size(400, 200)  # Alternative to set_pixel_scale
-d.save_svg('example.svg')
+d.save_svg('output/example.svg')

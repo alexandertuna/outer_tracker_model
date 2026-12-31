@@ -13,12 +13,12 @@ Detector geometry below is given in FULL-SCALE mm and multiplied by SCALE.
 Hardware sizes (tiles, plates, extrusion) are given in MODEL mm.
 Values marked PLACEHOLDER are rough guesses: replace them from tkLayout.
 
-Requires:  pip install build123d
-Optional:  pip install ocp_viewer   (live 3D viewer in the browser:
-                                     run `python -m ocp_viewer` first)
+Requires:  pip install -e .
+Run:       python scripts/build_detector.py   (from the repo root)
+Optional:  run `python -m ocp_viewer` first for a live 3D viewer in the browser
 
-Outputs:   outer_tracker_model.step  (open in FreeCAD, Fusion, Onshape, ...)
-           outer_tracker_model.stl   (open in any mesh viewer, e.g. https://3dviewer.net)
+Outputs:   output/outer_tracker_model.step  (open in FreeCAD, Fusion, Onshape, ...)
+           output/outer_tracker_model.stl   (open in any mesh viewer, e.g. https://3dviewer.net)
 """
 import math
 from build123d import Box, Cylinder, Pos, Rot, Compound, Color, export_step, export_stl
@@ -272,9 +272,9 @@ bb = model.bounding_box()
 print(f"Modules: {counts['PS']} PS + {counts['2S']} 2S = {sum(counts.values())}")
 print(f"Overall size: {bb.size.Z:.0f} mm (z) x {bb.size.Y:.0f} mm (y) x {bb.size.X:.0f} mm (x)")
 
-export_step(model, "outer_tracker_model.step")
-export_stl(model, "outer_tracker_model.stl")
-print("Wrote outer_tracker_model.step and outer_tracker_model.stl")
+export_step(model, "output/outer_tracker_model.step")
+export_stl(model, "output/outer_tracker_model.stl")
+print("Wrote output/outer_tracker_model.step and output/outer_tracker_model.stl")
 
 try:
     from ocp_viewer import show          # standalone viewer: python -m ocp_viewer

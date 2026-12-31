@@ -10,8 +10,8 @@ from one side of the module and the macro-pixels from the other.
 Real PS sensors: strips ~2.4 cm x 100 um (two rows); macro-pixels ~1.5 mm x
 100 um. Both are exaggerated here so they're visible at hallway distance.
 
-Run:     python modulePS.py
-Outputs: modulePS.step, modulePS.stl
+Run:     python scripts/build_module_ps.py   (from the repo root)
+Outputs: output/modulePS.step, output/modulePS.stl
 All sizes are MODEL mm (half scale).
 """
 from build123d import Box, Pos, Compound, Color, export_step, export_stl
@@ -101,9 +101,9 @@ print(f"Strip sensor: {N_STRIP_ROWS} rows x {n_strips} strips, "
 print(f"Pixel sensor: {N_PIXEL_ROWS} rows x {n_pix_cols} = {N_PIXEL_ROWS * n_pix_cols} pixels, "
       f"{PIXEL_PITCH_W} x {pix_l:.2f} mm")
 
-export_step(module, "modulePS.step")
-export_stl(module, "modulePS.stl")
-print("Wrote modulePS.step and modulePS.stl")
+export_step(module, "output/modulePS.step")
+export_stl(module, "output/modulePS.stl")
+print("Wrote output/modulePS.step and output/modulePS.stl")
 
 try:
     from ocp_viewer import show          # standalone viewer: python -m ocp_viewer

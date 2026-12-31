@@ -15,16 +15,16 @@ into a slot in the ring, and its top edge is cut at the module's tilt angle.
 Shown: all 9 slots, fins and modules, plus a short test section of the rolled
 shell. All sizes are MODEL mm (half scale).
 
-Run:     python tbps_prototype.py
-Outputs: tbps_prototype.step, tbps_prototype.stl
+Run:     python scripts/build_tilted_ring.py   (from the repo root)
+Outputs: output/tbps_prototype.step, output/tbps_prototype.stl
 """
 import math
 from build123d import (Box, Cylinder, Polygon, Plane, Pos, Rot, Compound, Color,
                        extrude, export_step, export_stl)
 
-SIDE = +1                     # +1: x > 0 half is built (as in outer_tracker_model.py)
+SIDE = +1                     # +1: x > 0 half is built (as in build_detector.py)
 
-# Ring geometry (model mm). PLACEHOLDER values from outer_tracker_model.py.
+# Ring geometry (model mm). PLACEHOLDER values from build_detector.py.
 R_MOD = 249.4 * 0.5           # module-centre radius, TBPS layer 1
 Z_RING = 1150.0 * 0.5         # z of the outermost tilted ring
 N_MODULES = 9                 # half phi (18 in full phi)
@@ -132,9 +132,9 @@ print(f"Tilt {TILT:.1f} deg, phi pitch {180 / N_MODULES:.1f} deg, "
 print(f"Clash volume over all 9 positions: {clash:.3f} mm^3 (should be 0)")
 
 model = Compound(children=[ring, shell, *fins, *modules], label="TBPS tilted ring prototype")
-export_step(model, "tbps_prototype.step")
-export_stl(model, "tbps_prototype.stl")
-print("Wrote tbps_prototype.step and tbps_prototype.stl")
+export_step(model, "output/tbps_prototype.step")
+export_stl(model, "output/tbps_prototype.stl")
+print("Wrote output/tbps_prototype.step and output/tbps_prototype.stl")
 
 try:
     from ocp_viewer import show          # standalone viewer: python -m ocp_viewer

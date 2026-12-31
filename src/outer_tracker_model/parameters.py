@@ -46,6 +46,12 @@ SS_PHI, SS_LONG = 50.0, 50.0             # 2S: 10 x 10 cm at full scale
 SHEET_T = 0.6                            # one sensor sheet (two-tone acrylic)
 MODULE_T = 2 * SHEET_T                   # two sheets glued together
 
+# ---- Engraved module pattern (MODEL mm) --------------------------------------
+EDGE_MARGIN = 1.0                        # unpatterned border of a module face
+ENGRAVE_LINE_W = 0.2                     # engraved line between two elements
+PS_PIXEL_PITCH = 1.0                     # macro-pixel size along PS_PHI (real: 0.1 mm)
+PS_PIXEL_ROWS = 8                        # rows of macro-pixels along PS_LONG
+
 # ---- TBPS half-rings and shell (MODEL mm) ------------------------------------
 RING_T = 3.0                 # tilted half-ring plate thickness
 RING_HALF_WIDTH = 20.0       # ring outer radius = layer radius + this

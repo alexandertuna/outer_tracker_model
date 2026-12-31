@@ -31,6 +31,7 @@ from outer_tracker_model.parameters import (
     PS_PHI, PS_LONG, SS_PHI, SS_LONG, MODULE_T,
     RING_T, RING_HALF_WIDTH, SHELL_T, SHELL_GAP,
 )
+from outer_tracker_model.shapes import half_annulus, half_phi_angles
 
 INCLUDE_MODULES = True   # set False for a fast, structure-only build
 
@@ -56,20 +57,6 @@ COL_PIPE = Color(0.85, 0.85, 0.90, 0.5)
 # --------------------------------------------------------------------------
 # Helpers
 # --------------------------------------------------------------------------
-def half_annulus(rin, rout, length, zc):
-    """Half annulus (the built half, x*SIDE > 0), axis along z, centred at z = zc."""
-    ring = Cylinder(rout, length) - Cylinder(rin, length)
-    keep = Pos(SIDE * (rout + 1) / 2, 0, 0) * Box(rout + 1, 2 * rout + 2, length + 2)
-    return Pos(0, 0, zc) * (ring & keep)
-
-
-def half_phi_angles(n_full):
-    """Centre angles (deg) of n_full/2 objects spread over the built half."""
-    n = max(1, round(n_full / 2))
-    start = -90.0 if SIDE > 0 else 90.0
-    return [start + (i + 0.5) * 180.0 / n for i in range(n)]
-
-
 def barrel_tile(r, phi, z, w_phi, l_z, tilt=0.0):
     """Tile whose normal points radially, tilted by `tilt` deg toward +z."""
     tile = Box(MODULE_T, w_phi, l_z)

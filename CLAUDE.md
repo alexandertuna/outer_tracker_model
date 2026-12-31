@@ -42,6 +42,7 @@ modules, stubs, tkLayout) needs no explaining.
 - `src/outer_tracker_model/parameters.py`: all detector parameters, plus
   hardware sizes used by more than one script. Other hardware sizes stay at the
   top of the script that uses them.
+- `src/outer_tracker_model/shapes.py`: geometry helpers used by more than one script.
 - `scripts/build_detector.py`: build123d model; exports STEP and STL to `output/`. Runs in
   about 15 s with modules, much faster with `INCLUDE_MODULES = False`. Still
   draws modules as plain tiles and doesn't yet include fins.

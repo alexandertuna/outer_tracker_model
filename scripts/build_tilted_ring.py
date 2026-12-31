@@ -19,20 +19,22 @@ Run:     python scripts/build_tilted_ring.py   (from the repo root)
 Outputs: output/tbps_prototype.step, output/tbps_prototype.stl
 """
 import math
-from build123d import (Box, Cylinder, Polygon, Plane, Pos, Rot, Compound, Color,
+from build123d import (Box, Polygon, Plane, Pos, Rot, Compound, Color,
                        extrude, export_step, export_stl)
 
 from outer_tracker_model.parameters import (
-    S, SIDE,
+    S,
     TBPS_R, TBPS_RODS_FULL_PHI, TBPS_TILT_ZMAX,
     PS_PHI, PS_LONG, SHEET_T,
     RING_T, RING_HALF_WIDTH, SHELL_T, SHELL_GAP,
 )
+from outer_tracker_model.shapes import half_annulus, half_phi_angles
 
 # Ring geometry (model mm)
 R_MOD = S(TBPS_R[0])          # module-centre radius, TBPS layer 1
 Z_RING = S(TBPS_TILT_ZMAX)    # z of the outermost tilted ring
-N_MODULES = TBPS_RODS_FULL_PHI[0] // 2           # half phi
+PHI = half_phi_angles(TBPS_RODS_FULL_PHI[0])     # module centre angles (deg)
+N_MODULES = len(PHI)
 TILT = math.degrees(math.atan2(Z_RING, R_MOD))   # PLACEHOLDER: module faces the IP
 
 RING_RIN = R_MOD - SHELL_GAP  # sits on the shell
@@ -49,18 +51,6 @@ SLOT_CLEAR = 0.15             # laser kerf / fit clearance per side
 FINS_INSTALLED = list(range(N_MODULES))      # edit to show a subset
 MODULES_INSTALLED = list(range(N_MODULES))
 
-
-def phi_of(i):
-    start = -90.0 if SIDE > 0 else 90.0
-    return start + (i + 0.5) * 180.0 / N_MODULES
-
-
-def half_annulus(rin, rout, length, zc):
-    ring = Cylinder(rout, length) - Cylinder(rin, length)
-    keep = Pos(SIDE * (rout + 1) / 2, 0, 0) * Box(rout + 1, 2 * rout + 2, length + 2)
-    return Pos(0, 0, zc) * (ring & keep)
-
-
 # Module plane in the (r, z) half-plane: normal n = (cos a, sin a), pointing away from the IP
 a = math.radians(TILT)
 n_r, n_z = math.cos(a), math.sin(a)
@@ -76,7 +66,7 @@ def module(i):
     layers = []
     for k, off in enumerate((-SHEET_T / 2, SHEET_T / 2)):     # two glued sheets
         sheet = Pos(off, 0, 0) * Box(SHEET_T, PS_PHI, PS_LONG)
-        sheet = Rot(0, 0, phi_of(i)) * Pos(R_MOD, 0, z_c) * Rot(0, -TILT, 0) * sheet
+        sheet = Rot(0, 0, PHI[i]) * Pos(R_MOD, 0, z_c) * Rot(0, -TILT, 0) * sheet
         sheet.color = Color(0.25, 0.45, 0.95) if k == 0 else Color(0.55, 0.70, 1.00)
         layers.append(sheet)
     return Compound(children=layers, label=f"module {i}")
@@ -97,7 +87,7 @@ def fin(i):
            (u2, base), (u2, top(u2)), (u1, top(u1))]
     profile = Plane.XZ * Polygon(*pts, align=None)
     solid = extrude(profile, amount=FIN_T / 2, both=True)
-    solid = Rot(0, 0, phi_of(i)) * solid
+    solid = Rot(0, 0, PHI[i]) * solid
     solid.color = Color(0.80, 0.70, 0.50)
     solid.label = f"fin {i}"
     return solid
@@ -105,7 +95,7 @@ def fin(i):
 
 def slot(i):
     box = Box(2 * (TAB_HALF_LEN + SLOT_CLEAR), FIN_T + 2 * SLOT_CLEAR, RING_T + 2)
-    return Rot(0, 0, phi_of(i)) * Pos(R_MOD, 0, Z_RING) * box
+    return Rot(0, 0, PHI[i]) * Pos(R_MOD, 0, Z_RING) * box
 
 
 ring = half_annulus(RING_RIN, RING_ROUT, RING_T, Z_RING)

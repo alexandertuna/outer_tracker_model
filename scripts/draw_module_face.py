@@ -1,13 +1,16 @@
 """
-Draw a grid of PS macro-pixel faces as an svg for the laser cutter.
+Fill a page with PS macro-pixel faces, as an svg for the laser cutter.
 
 Colored filled shapes are engraved, and black outlines are cut. The engraved lines
 are the gaps between macro-pixels, so the pixels keep the coloured cap.
 
 Run:     python scripts/draw_module_face.py   (from the repo root)
+         add --page-size WIDTH HEIGHT to change the page
 Output:  output/ps_macro_pixel_face.svg
 All sizes are MODEL mm (half scale), and 1 svg unit = 1 mm.
 """
+import argparse
+
 import drawsvg as draw
 
 from outer_tracker_model.parameters import (
@@ -15,7 +18,7 @@ from outer_tracker_model.parameters import (
 )
 
 OUTPUT = "output/ps_macro_pixel_face.svg"
-N_COLS, N_ROWS = 2, 2    # faces across and down the page
+DEFAULT_PAGE_SIZE = (106.0, 56.0)        # width, height: fits 2 x 2 faces
 FACE_GAP = 2.0           # PLACEHOLDER: space between neighbouring cut outlines
 PAGE_MARGIN = 2.0        # blank border, so the cut line is not on the page edge
 
@@ -28,19 +31,36 @@ CUT_LINE_W = 0.0254      # PLACEHOLDER: 0.001 inch "hairline"
 
 
 def main():
-    drawing = blank_page(page_size(N_COLS, PS_PHI), page_size(N_ROWS, PS_LONG))
-    for row in range(N_ROWS):
-        for col in range(N_COLS):
+    args = parse_args()
+    page_w, page_h = args.page_size
+    n_cols = n_faces_that_fit(page_w, PS_PHI)
+    n_rows = n_faces_that_fit(page_h, PS_LONG)
+    drawing = blank_page(page_w, page_h)
+    for row in range(n_rows):
+        for col in range(n_cols):
             x = PAGE_MARGIN + col * (PS_PHI + FACE_GAP)
             y = PAGE_MARGIN + row * (PS_LONG + FACE_GAP)
             drawing.append(macro_pixel_face(x, y))
     drawing.save_svg(OUTPUT)
-    print(f"Wrote {OUTPUT}")
+    print(f"Wrote {OUTPUT}: {n_cols} x {n_rows} faces on a {page_w:g} x {page_h:g} mm page")
 
 
-def page_size(n_faces, face_size):
-    """Page width (or height) that fits n_faces side by side, with gaps and margins."""
-    return n_faces * face_size + (n_faces - 1) * FACE_GAP + 2 * PAGE_MARGIN
+def parse_args():
+    parser = argparse.ArgumentParser(description="Fill a page with PS macro-pixel faces.")
+    parser.add_argument("--page-size", type=float, nargs=2, metavar=("WIDTH", "HEIGHT"),
+                        default=DEFAULT_PAGE_SIZE,
+                        help="page size in mm (default: %(default)s)")
+    return parser.parse_args()
+
+
+def n_faces_that_fit(page_length, face_length):
+    """Number of faces that fit along one side of the page, with gaps and margins."""
+    # n faces need only n - 1 gaps, so add one gap to the usable length.
+    usable = page_length - 2 * PAGE_MARGIN + FACE_GAP
+    n_faces = int(usable // (face_length + FACE_GAP))
+    if n_faces < 1:
+        raise ValueError(f"A {face_length:g} mm face does not fit in {page_length:g} mm")
+    return n_faces
 
 
 def blank_page(width, height):

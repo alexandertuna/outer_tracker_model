@@ -39,8 +39,9 @@ modules, stubs, tkLayout) needs no explaining.
 
 ## Code
 - Dont run `git commit` or `git push`. Alex will always handle that.
-- `src/outer_tracker_model/parameters.py`: dimensions used by more than one
-  script. Values only one script needs stay at the top of that script.
+- `src/outer_tracker_model/parameters.py`: all detector parameters, plus
+  hardware sizes used by more than one script. Other hardware sizes stay at the
+  top of the script that uses them.
 - `scripts/build_detector.py`: build123d model; exports STEP and STL to `output/`. Runs in
   about 15 s with modules, much faster with `INCLUDE_MODULES = False`. Still
   draws modules as plain tiles and doesn't yet include fins.

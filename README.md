@@ -19,7 +19,7 @@ off-the-shelf aluminum extrusion.
 - **Cut plane:** x = 0, facing the hallway. The x > 0 half is built and the
   viewer stands on the x < 0 side, so the detector reads left to right: barrel
   on the left, endcap on the right. The detector's internals are the most
-  visible part. (`SIDE = -1` in the script mirrors this.)
+  visible part. (`SIDE = -1` in `parameters.py` mirrors this.)
 - **Approximate size:** 1.44 m along z, 1.49 m tall including a ~30 cm plinth,
   and 0.76 m deep including the feet.
 - **Not in the first version:** an LED/track-display system.
@@ -160,7 +160,7 @@ Each layer is one self-contained substructure, as in the real detector:
 
 ## Reference geometry (full scale)
 
-These are the values in the script. Values marked PLACEHOLDER in the code are
+These are the values in `parameters.py`. Values marked PLACEHOLDER in the code are
 rough and should be replaced from a tkLayout export.
 
 | Item | Value |
@@ -207,8 +207,9 @@ scripts skip that step.
 
 Set `INCLUDE_MODULES = False` for a fast, structure-only build.
 
-Dimensions used by more than one script are in
-`src/outer_tracker_model/parameters.py`; the rest are at the top of each script.
+All detector parameters, and hardware sizes used by more than one script, are in
+`src/outer_tracker_model/parameters.py`. Other hardware sizes are at the top of
+each script.
 
 Units: detector geometry is written in **full-scale mm** and converted with
 `S()`; hardware sizes (tiles, plates, extrusion) are in **model mm**.

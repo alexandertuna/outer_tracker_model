@@ -9,10 +9,8 @@ The cut plane is x = 0. With SIDE = +1 the x > 0 half is built and the viewer
 stands at x < 0, so the barrel is on the viewer's left and the endcap on the
 right. SIDE = -1 mirrors the model.
 
-Detector geometry below is given in FULL-SCALE mm and multiplied by SCALE.
-Hardware sizes (tiles, plates, extrusion) are given in MODEL mm.
-Values marked PLACEHOLDER are rough guesses: replace them from tkLayout.
-Dimensions shared with other scripts are in outer_tracker_model.parameters.
+Detector parameters are in outer_tracker_model.parameters, in FULL-SCALE mm.
+Hardware sizes below (plates, extrusion) are given in MODEL mm.
 
 Requires:  pip install -e .
 Run:       python scripts/build_detector.py   (from the repo root)
@@ -25,36 +23,16 @@ import math
 from build123d import Box, Cylinder, Pos, Rot, Compound, Color, export_step, export_stl
 
 from outer_tracker_model.parameters import (
-    S, SIDE,
-    TBPS_R, TBPS_RODS_FULL_PHI, TBPS_TILT_ZMAX,
+    S, SIDE, BARREL_ZMAX,
+    TB2S_R, TB2S_LADDERS_FULL_PHI, TB2S_MODS_PER_LADDER,
+    TBPS_R, TBPS_RODS_FULL_PHI, TBPS_FLAT_MODS_FULL_Z, TBPS_FLAT_PITCH,
+    TBPS_N_TILTED, TBPS_TILT_ZMAX,
+    TEDD_Z, TEDD_DD_GAP, TEDD_RIN, TEDD_ROUT, TEDD_PS_RINGS, TEDD_2S_RINGS,
     PS_PHI, PS_LONG, SS_PHI, SS_LONG, MODULE_T,
     RING_T, RING_HALF_WIDTH, SHELL_T, SHELL_GAP,
 )
 
 INCLUDE_MODULES = True   # set False for a fast, structure-only build
-
-# --------------------------------------------------------------------------
-# Detector parameters (FULL-SCALE mm)
-# --------------------------------------------------------------------------
-BARREL_ZMAX = 1200.0                 # end of TB2S / TBPS in z
-
-# TB2S: 3 layers of ladders, 12 modules per ladder for z > 0
-TB2S_R = [687.0, 860.0, 1083.0]
-TB2S_LADDERS_FULL_PHI = [48, 60, 76]
-TB2S_MODS_PER_LADDER = 12
-
-# TBPS: flat section (rods) + 12 tilted rings per layer for z > 0
-TBPS_FLAT_MODS_FULL_Z = [7, 11, 15]      # flat modules along a rod, both z sides
-TBPS_FLAT_PITCH = 45.0                   # z pitch of flat modules
-TBPS_N_TILTED = 12
-
-# TEDD: 5 double-disks, each = 2 dees in half phi
-TEDD_Z = [1311.8, 1550.0, 1853.4, 2216.19, 2650.0]
-TEDD_DD_GAP = 40.0                       # PLACEHOLDER: gap between the 2 disks
-TEDD_RIN = [220.0, 220.0, 360.0, 360.0, 360.0]   # PLACEHOLDER
-TEDD_ROUT = 1100.0                       # PLACEHOLDER
-TEDD_PS_RINGS = [10, 10, 7, 7, 7]
-TEDD_2S_RINGS = 5
 
 # --------------------------------------------------------------------------
 # Hardware (MODEL mm)

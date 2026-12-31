@@ -1,5 +1,5 @@
 """
-Dimensions used by more than one script.
+Detector parameters, plus hardware sizes used by more than one script.
 
 Detector geometry is in FULL-SCALE mm; convert it with S().
 Hardware and module sizes are in MODEL mm.
@@ -15,10 +15,30 @@ def S(full_mm):
     return full_mm * SCALE
 
 
-# ---- TBPS (FULL-SCALE mm) ----------------------------------------------------
+# ---- Barrel (FULL-SCALE mm) --------------------------------------------------
+BARREL_ZMAX = 1200.0                     # end of TB2S / TBPS in z
+
+# TB2S: 3 layers of ladders, 12 modules per ladder for z > 0
+TB2S_R = [687.0, 860.0, 1083.0]          # layer radii
+TB2S_LADDERS_FULL_PHI = [48, 60, 76]
+TB2S_MODS_PER_LADDER = 12
+
+# TBPS: flat section (rods) + 12 tilted rings per layer for z > 0
 TBPS_R = [249.4, 371.7, 522.7]           # layer radii
 TBPS_RODS_FULL_PHI = [18, 26, 36]        # also modules per tilted ring
+TBPS_FLAT_MODS_FULL_Z = [7, 11, 15]      # flat modules along a rod, both z sides
+TBPS_FLAT_PITCH = 45.0                   # z pitch of flat modules
+TBPS_N_TILTED = 12
 TBPS_TILT_ZMAX = 1150.0                  # PLACEHOLDER: z of last tilted ring
+
+# ---- Endcap (FULL-SCALE mm) --------------------------------------------------
+# TEDD: 5 double-disks, each = 2 dees in half phi
+TEDD_Z = [1311.8, 1550.0, 1853.4, 2216.19, 2650.0]
+TEDD_DD_GAP = 40.0                       # PLACEHOLDER: gap between the 2 disks
+TEDD_RIN = [220.0, 220.0, 360.0, 360.0, 360.0]   # PLACEHOLDER
+TEDD_ROUT = 1100.0                       # PLACEHOLDER
+TEDD_PS_RINGS = [10, 10, 7, 7, 7]
+TEDD_2S_RINGS = 5
 
 # ---- Modules (MODEL mm) ------------------------------------------------------
 PS_PHI, PS_LONG = 50.0, 25.0             # 10 x 5 cm at full scale

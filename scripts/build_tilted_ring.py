@@ -26,7 +26,7 @@ from outer_tracker_model.parameters import (
     S,
     TBPS_R, TBPS_RODS_FULL_PHI, TBPS_TILT_ZMAX,
     PS_PHI, PS_LONG, SHEET_T,
-    RING_T, RING_HALF_WIDTH, SHELL_T, SHELL_GAP,
+    RING_T, RING_HALF_WIDTH, FIN_T, FIN_HALF_LEN, SHELL_T, SHELL_GAP,
 )
 from outer_tracker_model.shapes import half_annulus, half_phi_angles
 
@@ -41,8 +41,6 @@ RING_RIN = R_MOD - SHELL_GAP  # sits on the shell
 RING_ROUT = R_MOD + RING_HALF_WIDTH
 SHELL_LEN = 60.0
 
-FIN_T = 3.0                   # fin sheet thickness
-FIN_HALF_LEN = 8.0            # fin half-length in r
 FACE = -1                     # -1: modules on the IP-facing (-z) face of the ring
 FIN_HEIGHTS = (6.0, 16.0)     # alternating ring-face-to-module-centre distances
 TAB_HALF_LEN = 3.0            # tab half-length in r (slot is this plus clearance)

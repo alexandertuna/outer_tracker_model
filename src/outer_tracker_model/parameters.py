@@ -48,12 +48,16 @@ MODULE_T = 2 * SHEET_T                   # two sheets glued together
 
 # ---- Engraved module pattern (MODEL mm) --------------------------------------
 EDGE_MARGIN = 1.0                        # unpatterned border of a module face
-ENGRAVE_LINE_W = 0.2                     # engraved line between two elements
+ENGRAVE_LINE_W = 0.2                     # PLACEHOLDER: thinnest engraved line
+PS_STRIP_PITCH = 1.0                     # strip pitch along PS_PHI (real: 0.1 mm)
+PS_STRIP_ROW_GAP = ENGRAVE_LINE_W        # engraved break between the two strip rows
 PS_PIXEL_PITCH = 1.0                     # macro-pixel size along PS_PHI (real: 0.1 mm)
 PS_PIXEL_ROWS = 8                        # rows of macro-pixels along PS_LONG
 
-# ---- TBPS half-rings and shell (MODEL mm) ------------------------------------
+# ---- TBPS half-rings, fins and shell (MODEL mm) ------------------------------
 RING_T = 3.0                 # tilted half-ring plate thickness
 RING_HALF_WIDTH = 20.0       # ring outer radius = layer radius + this
+FIN_T = 6.0                  # PLACEHOLDER: fin sheet thickness = fin width in phi
+FIN_HALF_LEN = 8.0           # fin half-length in r
 SHELL_T = 1.0                # rolled polycarbonate shell
 SHELL_GAP = 30.0             # shell radius = layer radius - this

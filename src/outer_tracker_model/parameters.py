@@ -51,6 +51,8 @@ EDGE_MARGIN = 1.0                        # unpatterned border of a module face
 ENGRAVE_LINE_W = 0.2                     # PLACEHOLDER: thinnest engraved line
 PS_STRIP_PITCH = 1.0                     # strip pitch along PS_PHI (real: 0.1 mm)
 PS_STRIP_ROW_GAP = ENGRAVE_LINE_W        # engraved break between the two strip rows
+SS_STRIP_PITCH = 1.0                     # strip pitch along SS_PHI (real: 0.09 mm)
+SS_STRIP_ROW_GAP = ENGRAVE_LINE_W        # engraved break between the two strip rows
 PS_PIXEL_PITCH = 1.0                     # macro-pixel size along PS_PHI (real: 0.1 mm)
 PS_PIXEL_ROWS = 8                        # rows of macro-pixels along PS_LONG
 

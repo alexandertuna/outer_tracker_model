@@ -1,15 +1,19 @@
 """
-Fill a page with PS macro-pixel faces and another with PS strip faces, as svgs for
-the laser cutter.
+Fill pages with module faces, as svgs for the laser cutter: PS macro-pixel faces, PS
+strip faces and 2S strip faces, one kind per page.
 
 Colored filled shapes are engraved, and black outlines are cut. The engraved lines
-are the gaps between pixels (or strips), which keep the coloured cap. Every other
-face also shows where its fin is glued on.
+are the gaps between pixels (or strips), which keep the coloured cap.
+
+Only the tilted TBPS modules are held by fins. In the "with_fins" files, every other
+face also shows where its fin is attached. All other PS modules use "no_fins".
 
 Run:     python scripts/draw_module_face.py   (from the repo root)
          add --page-size WIDTH HEIGHT to change the page
          add --fin outline to engrave only the outline of the fin face
-Outputs: output/ps_macro_pixel_face.svg, output/ps_strip_face.svg
+Outputs: output/ps_macro_pixel_face_no_fins.svg, output/ps_macro_pixel_face_with_fins.svg,
+         output/ps_strip_face_no_fins.svg, output/ps_strip_face_with_fins.svg,
+         output/2s_strip_face.svg
 All sizes are MODEL mm (half scale), and 1 svg unit = 1 mm.
 """
 import argparse
@@ -19,13 +23,14 @@ import drawsvg as draw
 
 from outer_tracker_model.parameters import (
     EDGE_MARGIN, ENGRAVE_LINE_W, FIN_HALF_LEN, FIN_T, PS_LONG, PS_PHI,
-    PS_PIXEL_PITCH, PS_PIXEL_ROWS, PS_STRIP_PITCH, PS_STRIP_ROW_GAP, TBPS_R,
-    TBPS_TILT_ZMAX,
+    PS_PIXEL_PITCH, PS_PIXEL_ROWS, PS_STRIP_PITCH, PS_STRIP_ROW_GAP, SS_LONG,
+    SS_PHI, SS_STRIP_PITCH, SS_STRIP_ROW_GAP, TBPS_R, TBPS_TILT_ZMAX,
 )
 
-PIXEL_OUTPUT = "output/ps_macro_pixel_face.svg"
-STRIP_OUTPUT = "output/ps_strip_face.svg"
-DEFAULT_PAGE_SIZE = (106.0, 56.0)        # width, height: fits 2 x 2 faces
+OUTPUT_DIR = "output"
+PS_FACE = (PS_PHI, PS_LONG)              # width, height
+SS_FACE = (SS_PHI, SS_LONG)
+DEFAULT_PAGE_SIZE = (106.0, 56.0)        # width, height: fits 2 x 2 PS or 2 x 1 2S faces
 FACE_GAP = 2.0           # PLACEHOLDER: space between neighbouring cut outlines
 FIN_MARGIN = 0.5         # PLACEHOLDER: fin mark extends this far past the fin on each side
 PIXEL_FIN_PARITY = 1     # fin marks go on faces where (row + col) % 2 equals this
@@ -35,22 +40,26 @@ PAGE_MARGIN = 2.0        # blank border, so the cut line is not on the page edge
 # Makerspace convention (to be confirmed with staff): color = engrave, black = cut.
 # Module colors follow the CMS TDR: blue for PS, red for 2S.
 PS_ENGRAVE_COLOR = "#0000ff"
-SS_ENGRAVE_COLOR = "#ff0000"             # for the 2S faces, not drawn yet
+SS_ENGRAVE_COLOR = "#ff0000"
 CUT_COLOR = "#000000"
 CUT_LINE_W = 0.0254      # PLACEHOLDER: 0.001 inch "hairline"
 
 
 def main():
     args = parse_args()
-    # Neighbouring modules are flipped, so a module's fin mark is on its pixel face or
-    # its strip face. The two checkerboards are opposite: the faces at the same place on
-    # the two pages make one module.
-    draw_page(PIXEL_OUTPUT, macro_pixel_grid, PIXEL_FIN_PARITY, args.page_size, args.fin)
-    draw_page(STRIP_OUTPUT, strip_grid, STRIP_FIN_PARITY, args.page_size, args.fin)
+    page, fin = args.page_size, args.fin
+    draw_page("ps_macro_pixel_face_no_fins", macro_pixel_grid, PS_FACE, page)
+    draw_page("ps_strip_face_no_fins", ps_strip_grid, PS_FACE, page)
+    draw_page("2s_strip_face", ss_strip_grid, SS_FACE, page)
+    # Neighbouring tilted modules are flipped, so a module's fin mark is on its pixel
+    # face or its strip face. The two checkerboards are opposite: the faces at the same
+    # place on the two pages make one module.
+    draw_page("ps_macro_pixel_face_with_fins", macro_pixel_grid, PS_FACE, page, PIXEL_FIN_PARITY, fin)
+    draw_page("ps_strip_face_with_fins", ps_strip_grid, PS_FACE, page, STRIP_FIN_PARITY, fin)
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Fill pages with PS module faces.")
+    parser = argparse.ArgumentParser(description="Fill pages with module faces.")
     parser.add_argument("--page-size", type=float, nargs=2, metavar=("WIDTH", "HEIGHT"),
                         default=DEFAULT_PAGE_SIZE,
                         help="page size in mm (default: %(default)s)")
@@ -59,23 +68,25 @@ def parse_args():
     return parser.parse_args()
 
 
-def draw_page(output, pattern, fin_parity, page_size, fin_style):
+def draw_page(name, pattern, face_size, page_size, fin_parity=None, fin_style=None):
     """
-    Save a page filled with faces engraved with pattern(). Faces where
-    (row + col) % 2 == fin_parity also get a fin mark.
+    Save output/name.svg: a page filled with faces engraved with pattern(). Faces where
+    (row + col) % 2 == fin_parity also get a fin mark; None means no fin marks.
     """
+    face_w, face_h = face_size
     page_w, page_h = page_size
-    n_cols = n_faces_that_fit(page_w, PS_PHI)
-    n_rows = n_faces_that_fit(page_h, PS_LONG)
+    n_cols = n_faces_that_fit(page_w, face_w)
+    n_rows = n_faces_that_fit(page_h, face_h)
     drawing = blank_page(page_w, page_h)
     for row in range(n_rows):
         for col in range(n_cols):
-            x = PAGE_MARGIN + col * (PS_PHI + FACE_GAP)
-            y = PAGE_MARGIN + row * (PS_LONG + FACE_GAP)
-            face = module_face(pattern, x, y)
+            x = PAGE_MARGIN + col * (face_w + FACE_GAP)
+            y = PAGE_MARGIN + row * (face_h + FACE_GAP)
+            face = module_face(pattern, face_size, x, y)
             if (row + col) % 2 == fin_parity:
                 face.append(fin_face(fin_style))
             drawing.append(face)
+    output = f"{OUTPUT_DIR}/{name}.svg"
     drawing.save_svg(output)
     print(f"Wrote {output}: {n_cols} x {n_rows} faces on a {page_w:g} x {page_h:g} mm page")
 
@@ -97,11 +108,11 @@ def blank_page(width, height):
     return drawing
 
 
-def module_face(pattern, x, y):
+def module_face(pattern, face_size, x, y):
     """One face, engraved pattern and cut outline, with its top left corner at (x, y)."""
     face = draw.Group(transform=f"translate({x}, {y})")
     face.append(pattern())
-    face.append(cut_outline(PS_PHI, PS_LONG))
+    face.append(cut_outline(*face_size))
     return face
 
 
@@ -123,19 +134,28 @@ def macro_pixel_grid():
     return grid
 
 
-def strip_grid():
-    """Engraved lines around every strip, and the wide break between the two rows."""
-    n_strips = round((PS_PHI - 2 * EDGE_MARGIN) / PS_STRIP_PITCH)
-    start = EDGE_MARGIN - ENGRAVE_LINE_W / 2
-    grid_w = n_strips * PS_STRIP_PITCH + ENGRAVE_LINE_W
-    grid_h = PS_LONG - 2 * EDGE_MARGIN + ENGRAVE_LINE_W
+def ps_strip_grid():
+    return strip_grid(PS_FACE, PS_STRIP_PITCH, PS_STRIP_ROW_GAP, PS_ENGRAVE_COLOR)
 
-    grid = draw.Group(fill=PS_ENGRAVE_COLOR, stroke="none")
+
+def ss_strip_grid():
+    return strip_grid(SS_FACE, SS_STRIP_PITCH, SS_STRIP_ROW_GAP, SS_ENGRAVE_COLOR)
+
+
+def strip_grid(face_size, pitch, row_gap, color):
+    """Engraved lines around every strip, and the break between the two rows."""
+    face_w, face_h = face_size
+    n_strips = round((face_w - 2 * EDGE_MARGIN) / pitch)
+    start = EDGE_MARGIN - ENGRAVE_LINE_W / 2
+    grid_w = n_strips * pitch + ENGRAVE_LINE_W
+    grid_h = face_h - 2 * EDGE_MARGIN + ENGRAVE_LINE_W
+
+    grid = draw.Group(fill=color, stroke="none")
     for col in range(n_strips + 1):
-        grid.append(draw.Rectangle(start + col * PS_STRIP_PITCH, start, ENGRAVE_LINE_W, grid_h))
-    for y in (start, PS_LONG - EDGE_MARGIN - ENGRAVE_LINE_W / 2):
+        grid.append(draw.Rectangle(start + col * pitch, start, ENGRAVE_LINE_W, grid_h))
+    for y in (start, face_h - EDGE_MARGIN - ENGRAVE_LINE_W / 2):
         grid.append(draw.Rectangle(start, y, grid_w, ENGRAVE_LINE_W))
-    grid.append(draw.Rectangle(start, (PS_LONG - PS_STRIP_ROW_GAP) / 2, grid_w, PS_STRIP_ROW_GAP))
+    grid.append(draw.Rectangle(start, (face_h - row_gap) / 2, grid_w, row_gap))
     return grid
 
 

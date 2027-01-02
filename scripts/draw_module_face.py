@@ -21,8 +21,11 @@ import math
 
 import drawsvg as draw
 
+from outer_tracker_model.laser import (
+    CUT_COLOR, CUT_LINE_W, PS_ENGRAVE_COLOR, SS_ENGRAVE_COLOR, blank_page,
+)
 from outer_tracker_model.parameters import (
-    EDGE_MARGIN, ENGRAVE_LINE_W, FIN_HALF_LEN, FIN_T, PS_LONG, PS_PHI,
+    EDGE_MARGIN, ENGRAVE_LINE_W, FIN_HALF_LEN, FIN_MARGIN, FIN_T, PS_LONG, PS_PHI,
     PS_PIXEL_PITCH, PS_PIXEL_ROWS, PS_STRIP_PITCH, PS_STRIP_ROW_GAP, SS_LONG,
     SS_PHI, SS_STRIP_PITCH, SS_STRIP_ROW_GAP, TBPS_R, TBPS_TILT_ZMAX,
 )
@@ -32,17 +35,9 @@ PS_FACE = (PS_PHI, PS_LONG)              # width, height
 SS_FACE = (SS_PHI, SS_LONG)
 DEFAULT_PAGE_SIZE = (106.0, 56.0)        # width, height: fits 2 x 2 PS or 2 x 1 2S faces
 FACE_GAP = 2.0           # PLACEHOLDER: space between neighbouring cut outlines
-FIN_MARGIN = 0.5         # PLACEHOLDER: fin mark extends this far past the fin on each side
 PIXEL_FIN_PARITY = 1     # fin marks go on faces where (row + col) % 2 equals this
 STRIP_FIN_PARITY = 0     # the opposite of the pixel faces
 PAGE_MARGIN = 2.0        # blank border, so the cut line is not on the page edge
-
-# Makerspace convention (to be confirmed with staff): color = engrave, black = cut.
-# Module colors follow the CMS TDR: blue for PS, red for 2S.
-PS_ENGRAVE_COLOR = "#0000ff"
-SS_ENGRAVE_COLOR = "#ff0000"
-CUT_COLOR = "#000000"
-CUT_LINE_W = 0.0254      # PLACEHOLDER: 0.001 inch "hairline"
 
 
 def main():
@@ -99,13 +94,6 @@ def n_faces_that_fit(page_length, face_length):
     if n_faces < 1:
         raise ValueError(f"A {face_length:g} mm face does not fit in {page_length:g} mm")
     return n_faces
-
-
-def blank_page(width, height):
-    """Empty drawing whose printed size is width x height mm."""
-    drawing = draw.Drawing(width, height)
-    drawing.set_render_size(f"{width}mm", f"{height}mm")
-    return drawing
 
 
 def module_face(pattern, face_size, x, y):

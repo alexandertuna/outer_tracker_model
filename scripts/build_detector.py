@@ -26,12 +26,11 @@ from outer_tracker_model.parameters import (
     S, SIDE, BARREL_ZMAX,
     TB2S_R, TB2S_LADDERS_FULL_PHI, TB2S_MODS_PER_LADDER,
     TBPS_R, TBPS_RODS_FULL_PHI, TBPS_FLAT_MODS_FULL_Z, TBPS_FLAT_PITCH,
-    TBPS_N_TILTED, TBPS_TILT_ZMAX,
     TEDD_Z, TEDD_DD_GAP, TEDD_RIN, TEDD_ROUT, TEDD_PS_RINGS, TEDD_2S_RINGS,
     PS_PHI, PS_LONG, SS_PHI, SS_LONG, MODULE_T,
-    RING_T, RING_HALF_WIDTH, SHELL_T, SHELL_GAP,
+    RING_T, RING_HALF_WIDTH, FIN_HEIGHTS, SHELL_T, SHELL_GAP,
 )
-from outer_tracker_model.shapes import half_annulus, half_phi_angles
+from outer_tracker_model.shapes import half_annulus, half_phi_angles, tilted_rings
 
 INCLUDE_MODULES = True   # set False for a fast, structure-only build
 
@@ -136,16 +135,14 @@ for layer, (r_full, n_rod, n_flat_full) in enumerate(
                 counts["PS"] += 1
     struct.append(half_annulus(r_shell, r + RING_HALF_WIDTH, RING_T, z_flat_end + RING_T / 2))
 
-    # tilted section: 12 half-rings, modules tilted to face the IP
-    z0 = S(n_flat * TBPS_FLAT_PITCH) + 15
-    z1 = S(TBPS_TILT_ZMAX)
-    for k in range(TBPS_N_TILTED):
-        z_ring = z0 + k * (z1 - z0) / (TBPS_N_TILTED - 1)
+    # tilted section: 12 half-rings, modules on the IP-facing side at alternating heights
+    fin_heights = FIN_HEIGHTS[layer - 1]
+    for z_ring, tilt in tilted_rings(layer - 1):
         struct.append(half_annulus(r_shell, r + RING_HALF_WIDTH, RING_T, z_ring))
-        tilt = math.degrees(math.atan2(z_ring, r))  # PLACEHOLDER: normal points at IP
         if INCLUDE_MODULES:
-            for phi in half_phi_angles(n_rod):
-                mods.append(barrel_tile(r, phi, z_ring + RING_T / 2 + 6, PS_PHI, PS_LONG, tilt))
+            for i, phi in enumerate(half_phi_angles(n_rod)):
+                z = z_ring - RING_T / 2 - fin_heights[i % len(fin_heights)]
+                mods.append(barrel_tile(r, phi, z, PS_PHI, PS_LONG, tilt))
                 counts["PS"] += 1
 
     parts.append(group([shell], f"TBPS L{layer} shell", COL_SHELL))

@@ -24,27 +24,24 @@ from build123d import (Box, Polygon, Plane, Pos, Rot, Compound, Color,
 
 from outer_tracker_model.parameters import (
     S,
-    TBPS_R, TBPS_RODS_FULL_PHI, TBPS_TILT_ZMAX,
+    TBPS_R, TBPS_RODS_FULL_PHI,
     PS_PHI, PS_LONG, SHEET_T,
-    RING_T, RING_HALF_WIDTH, FIN_T, FIN_HALF_LEN, SHELL_T, SHELL_GAP,
+    RING_T, RING_HALF_WIDTH, FIN_T, FIN_HALF_LEN, FIN_HEIGHTS, TAB_HALF_LEN,
+    SLOT_CLEAR, SHELL_T, SHELL_GAP,
 )
-from outer_tracker_model.shapes import half_annulus, half_phi_angles
+from outer_tracker_model.shapes import half_annulus, half_phi_angles, tilted_rings
 
 # Ring geometry (model mm)
 R_MOD = S(TBPS_R[0])          # module-centre radius, TBPS layer 1
-Z_RING = S(TBPS_TILT_ZMAX)    # z of the outermost tilted ring
+Z_RING, TILT = tilted_rings(0)[-1]               # outermost tilted ring
 PHI = half_phi_angles(TBPS_RODS_FULL_PHI[0])     # module centre angles (deg)
 N_MODULES = len(PHI)
-TILT = math.degrees(math.atan2(Z_RING, R_MOD))   # PLACEHOLDER: module faces the IP
 
 RING_RIN = R_MOD - SHELL_GAP  # sits on the shell
 RING_ROUT = R_MOD + RING_HALF_WIDTH
 SHELL_LEN = 60.0
 
 FACE = -1                     # -1: modules on the IP-facing (-z) face of the ring
-FIN_HEIGHTS = (6.0, 16.0)     # alternating ring-face-to-module-centre distances
-TAB_HALF_LEN = 3.0            # tab half-length in r (slot is this plus clearance)
-SLOT_CLEAR = 0.15             # laser kerf / fit clearance per side
 
 FINS_INSTALLED = list(range(N_MODULES))      # edit to show a subset
 MODULES_INSTALLED = list(range(N_MODULES))
@@ -55,7 +52,7 @@ n_r, n_z = math.cos(a), math.sin(a)
 
 
 def module_center(i):
-    h = FIN_HEIGHTS[i % 2]
+    h = FIN_HEIGHTS[0][i % 2]     # layer 1
     return FACE, Z_RING + FACE * (RING_T / 2 + h)
 
 
